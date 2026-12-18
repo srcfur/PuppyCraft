@@ -19,10 +19,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -156,6 +153,10 @@ public class PuppyCraftNeoForge {
                                         out.accept(creativeDiaperBagStack(PuppyCraftItems.SubspaceDiaper.get()));
                                         out.accept(creativeDiaperBagStack(PuppyCraftItems.BunnyHoppsDiaper.get()));
                                         out.accept(creativeDiaperBagStack(PuppyCraftItems.ClothDiaper.get()));
+
+                                        for(int i = 0; i < DyeColor.values().length; i++){
+                                            out.accept(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(Constants.MOD_ID, DyeColor.values()[i].getName() + "_crib")));
+                                        }
                                     })
                             .build());
                 }
