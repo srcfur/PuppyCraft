@@ -50,11 +50,27 @@ public class PuppyCraftItems {
     public static ItemHelper<Item> WoodPulp = simple("woodpulp");
 
     public static ItemHelper<BlockItem> WhiteCrib = block("white_crib", PuppyCraftBlocks.WhiteCrib);
+    public static ItemHelper<BlockItem> OrangeCrib = block("orange_crib", PuppyCraftBlocks.OrangeCrib);
+    public static ItemHelper<BlockItem> MagentaCrib = block("magenta_crib", PuppyCraftBlocks.MagentaCrib);
+    public static ItemHelper<BlockItem> LightBlueCrib = block("light_blue_crib", PuppyCraftBlocks.LightBlueCrib);
+    public static ItemHelper<BlockItem> YellowCrib = block("yellow_crib", PuppyCraftBlocks.YellowCrib);
+    public static ItemHelper<BlockItem> LimeCrib = block("lime_crib", PuppyCraftBlocks.LimeCrib);
+    public static ItemHelper<BlockItem> PinkCrib = block("pink_crib", PuppyCraftBlocks.PinkCrib);
+    public static ItemHelper<BlockItem> GrayCrib = block("gray_crib", PuppyCraftBlocks.GrayCrib);
+    public static ItemHelper<BlockItem> LightGrayCrib = block("light_gray_crib", PuppyCraftBlocks.LightGrayCrib);
+    public static ItemHelper<BlockItem> CyanCrib = block("cyan_crib", PuppyCraftBlocks.CyanCrib);
+    public static ItemHelper<BlockItem> PurpleCrib = block("purple_crib", PuppyCraftBlocks.PurpleCrib);
+    public static ItemHelper<BlockItem> BlueCrib = block("blue_crib", PuppyCraftBlocks.BlueCrib);
+    public static ItemHelper<BlockItem> BrownCrib = block("brown_crib", PuppyCraftBlocks.BrownCrib);
+    public static ItemHelper<BlockItem> GreenCrib = block("green_crib", PuppyCraftBlocks.GreenCrib);
+    public static ItemHelper<BlockItem> RedCrib = block("red_crib", PuppyCraftBlocks.RedCrib);
+    public static ItemHelper<BlockItem> BlackCrib = block("black_crib", PuppyCraftBlocks.BlackCrib);
 
     //Diapers
     public static ItemHelper<DiaperItem> BunnyHoppsDiaper = diaper("bunnyhoppsdiaper", "bunnyhopps", DiaperFamilies.BUNNYHOPPS, DiaperCapacityMega);
     public static ItemHelper<DiaperItem> CheapDiaper = diaper("cheapdiaper", "cheap", DiaperFamilies.CHEAP, DiaperCapacityCheap);
     public static ItemHelper<DiaperItem> MedicalDiaper = diaper("medicaldiaper", "medical", DiaperFamilies.MEDICAL, DiaperCapacityMedical);
+    public static ItemHelper<DiaperItem> ClothDiaper = diaper("clothdiaper", "cloth", DiaperFamilies.Generic, DiaperCapacityCheap);
     public static ItemHelper<DiaperItem> MegaMaxDiaper = diaper("megamaxdiaper", "mega", DiaperFamilies.MEGAMAX, DiaperCapacityMega);
     public static ItemHelper<DiaperItem> PullUpDiaper = diaper("pullupdiaper", "pullup", DiaperFamilies.PULLUPS, 2 * (DiaperCapacityMedical / 3));
     public static ItemHelper<DiaperItem> SubspaceDiaper = diaper("subspacediaper", "subspace", DiaperFamilies.PHIGHTING, DiaperCapacityMega);

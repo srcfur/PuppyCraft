@@ -58,7 +58,7 @@ public abstract class PuppyPlayer {
         if(getDiaper().isEmpty()) return false;
         impactMaturity(-1000); //Big babies would fill their diapers!
         ItemStack diaper = getDiaper().get();
-        diaper.set(BadHygieneDataComponents.Soiled, true);
+        diaper.set(BadHygieneDataComponents.Soiled.get(), true);
         getHygiene().impactHygiene(-1000);
         for(Player player1 : player.level().players()){
             if(player1.position().distanceTo(player.position()) > 8) continue;

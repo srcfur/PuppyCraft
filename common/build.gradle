@@ -19,6 +19,13 @@ repositories{
             includeGroup "maven.modrinth"
         }
     }
+    maven {
+        url = uri("https://maven.pkg.github.com/srcfur/SourceLibrary")
+        credentials {
+            username = project.findProperty("gpr.user") ?: System.getenv("GITHUB_ACTOR")
+            password = project.findProperty("gpr.key") ?: System.getenv("GITHUB_TOKEN")
+        }
+    }
 }
 
 neoForge {
@@ -40,6 +47,7 @@ dependencies {
     compileOnly(annotationProcessor('io.github.llamalad7:mixinextras-common:0.5.3'))
     implementation("com.srcfur:badhygiene-common:26.1.2-${bad_hygiene_version}")
     implementation "maven.modrinth:trinkets-updated:${trinkets_version}"
+    compileOnly group: 'com.srcfur', name: 'srclib-common', version: "${minecraft_version}-${srclib_version}"
 }
 
 configurations {

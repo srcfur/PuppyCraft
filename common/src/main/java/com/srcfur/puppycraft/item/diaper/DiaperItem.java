@@ -36,7 +36,7 @@ public class DiaperItem extends Item implements TrinketCallback {
         };
         if(!(entity instanceof Player))return;
         Player plr = (Player) entity;
-        if(plr.level().getGameTime() % 20 == 0 && stack.getOrDefault(BadHygieneDataComponents.Soiled, false)){
+        if(plr.level().getGameTime() % 20 == 0 && stack.getOrDefault(BadHygieneDataComponents.Soiled.get(), false)){
             PuppyCraftCommon.API.getPuppyPlayer(plr).impactMaturity(-10);
             BadHygieneCommon.API.getHygienePlayer(plr).impactHygiene(-1);
             if(plr.level().isClientSide() && plr == Minecraft.getInstance().player && plr.level().getGameTime() - lastDiaperChangeRequestTick > 20 * 60 * 3){

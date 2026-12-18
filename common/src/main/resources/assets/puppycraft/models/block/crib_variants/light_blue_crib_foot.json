@@ -1,0 +1,6 @@
+{
+  "parent": "puppycraft:block/crib",
+  "textures": {
+    "1": "block/light_blue_wool"
+  }
+}

@@ -147,6 +147,7 @@ public class PuppyCraftNeoForge {
                                         out.accept(PuppyCraftItems.MegaMaxDiaper.get());
                                         out.accept(PuppyCraftItems.SubspaceDiaper.get());
                                         out.accept(PuppyCraftItems.BunnyHoppsDiaper.get());
+                                        out.accept(PuppyCraftItems.ClothDiaper.get());
 
                                         out.accept(creativeDiaperBagStack(PuppyCraftItems.CheapDiaper.get()));
                                         out.accept(creativeDiaperBagStack(PuppyCraftItems.MedicalDiaper.get()));
@@ -154,6 +155,7 @@ public class PuppyCraftNeoForge {
                                         out.accept(creativeDiaperBagStack(PuppyCraftItems.MegaMaxDiaper.get()));
                                         out.accept(creativeDiaperBagStack(PuppyCraftItems.SubspaceDiaper.get()));
                                         out.accept(creativeDiaperBagStack(PuppyCraftItems.BunnyHoppsDiaper.get()));
+                                        out.accept(creativeDiaperBagStack(PuppyCraftItems.ClothDiaper.get()));
                                     })
                             .build());
                 }

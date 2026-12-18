@@ -57,5 +57,6 @@ public class PuppyCraftCommon {
         TrinketRendererRegistry.registerRenderer(PuppyCraftItems.MegaMaxDiaper.get(), new DiaperRenderer());
         TrinketRendererRegistry.registerRenderer(PuppyCraftItems.PullUpDiaper.get(), new DiaperRenderer());
         TrinketRendererRegistry.registerRenderer(PuppyCraftItems.SubspaceDiaper.get(), new DiaperRenderer());
+        TrinketRendererRegistry.registerRenderer(PuppyCraftItems.ClothDiaper.get(), new DiaperRenderer());
     }
 }

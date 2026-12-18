@@ -10,6 +10,7 @@ import net.minecraft.data.recipes.*;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
@@ -74,11 +75,16 @@ public class PuppyCraftCommonRecipes extends RecipeProvider {
                         .define('t', Items.DRIED_KELP).define('d', Items.BLUE_DYE).define('b', Items.GLASS_BOTTLE)
                         .unlockedBy(getHasName(Items.GLASS_BOTTLE), has(Items.GLASS_BOTTLE)).save(output, Constants.MOD_ID + ":babybottle");
 
-        ShapedRecipeBuilder.shaped(registries.lookupOrThrow(Registries.ITEM), RecipeCategory.DECORATIONS, PuppyCraftItems.WhiteCrib.get())
-                        .pattern("w").pattern("l")
-                        .define('w', Items.WHITE_WOOL)
-                        .define('l', Ingredient.of(registries.lookupOrThrow(BuiltInRegistries.ITEM.key()).getOrThrow(ItemTags.LOGS)))
-                        .unlockedBy(getHasName(Items.PINK_WOOL), has(Items.PINK_WOOL)).save(output, Constants.MOD_ID + ":crib_crafting");
+        for(int i = 0; i < DyeColor.values().length; i++){
+            DyeColor color = DyeColor.values()[i];
+            Item wool = registries.lookupOrThrow(BuiltInRegistries.ITEM.key()).getOrThrow(ResourceKey.create(BuiltInRegistries.ITEM.key(), Identifier.withDefaultNamespace(color.getName() + "_wool"))).value();
+            Item crib = registries.lookupOrThrow(BuiltInRegistries.ITEM.key()).getOrThrow(ResourceKey.create(BuiltInRegistries.ITEM.key(), Identifier.fromNamespaceAndPath(Constants.MOD_ID, color.getName() + "_crib"))).value();
+            ShapedRecipeBuilder.shaped(registries.lookupOrThrow(Registries.ITEM), RecipeCategory.DECORATIONS, crib)
+                    .pattern("w").pattern("l")
+                    .define('w', wool)
+                    .define('l', Ingredient.of(registries.lookupOrThrow(BuiltInRegistries.ITEM.key()).getOrThrow(ItemTags.LOGS)))
+                    .unlockedBy(getHasName(wool), has(wool)).save(output, Constants.MOD_ID + ":" + color.getName() + "_crib_crafting");
+        }
 
         createDiaperCoreRecipe(output, PuppyCraftItems.Salt.get(), PuppyCraftItems.CheapDiaperCore.get());
         createDiaperCoreRecipe(output, PuppyCraftItems.CheapAbsorbentPolymer.get(), PuppyCraftItems.NormalDiaperCore.get());
@@ -88,6 +94,8 @@ public class PuppyCraftCommonRecipes extends RecipeProvider {
         createDiaperRecipe(output, Items.PAPER, PuppyCraftItems.NormalDiaperCore.get(), PuppyCraftItems.PullUpDiaper.get());
         createDiaperRecipe(output, PuppyCraftItems.DiaperBackSheet.get(), PuppyCraftItems.NormalDiaperCore.get(), PuppyCraftItems.MedicalDiaper.get());
         createDiaperRecipe(output, PuppyCraftItems.DiaperBackSheet.get(), PuppyCraftItems.PremiumDiaperCore.get(), PuppyCraftItems.MegaMaxDiaper.get());
+
+        createDiaperRecipe(output, Items.WHITE_WOOL, Items.CHARCOAL, PuppyCraftItems.ClothDiaper.get());
 
         createDyedDiaperRecipe(output, PuppyCraftItems.MegaMaxDiaper.get(), List.of(Items.PINK_DYE, Items.PINK_DYE), PuppyCraftItems.BunnyHoppsDiaper.get());
         createDyedDiaperRecipe(output, PuppyCraftItems.MegaMaxDiaper.get(), List.of(Items.PURPLE_DYE, Items.PINK_DYE), PuppyCraftItems.SubspaceDiaper.get());

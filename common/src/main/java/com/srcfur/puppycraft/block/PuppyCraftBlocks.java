@@ -21,7 +21,23 @@ public class PuppyCraftBlocks {
     public static final BlockHelper<Block> RawSalt = createHelper("seasalt", ()->new Block(ezKey("seasalt").destroyTime(0.75f)));
     public static final BlockHelper<LiquidBlock> Youth = createHelper("youth", ()->new TransientLiquidBlock(PuppyCraftFluids.Youth.get(),
             BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).setId(ResourceKey.create(BuiltInRegistries.BLOCK.key(), Identifier.fromNamespaceAndPath(Constants.MOD_ID, "youth")))));
+
     public static final BlockHelper<BedBlock> WhiteCrib = createHelper("white_crib", ()->new CribBlock(DyeColor.WHITE, ezKey("white_crib")));
+    public static final BlockHelper<BedBlock> OrangeCrib = createHelper("orange_crib", ()->new CribBlock(DyeColor.WHITE, ezKey("orange_crib")));
+    public static final BlockHelper<BedBlock> MagentaCrib = createHelper("magenta_crib", ()->new CribBlock(DyeColor.WHITE, ezKey("magenta_crib")));
+    public static final BlockHelper<BedBlock> LightBlueCrib = createHelper("light_blue_crib", ()->new CribBlock(DyeColor.WHITE, ezKey("light_blue_crib")));
+    public static final BlockHelper<BedBlock> YellowCrib = createHelper("yellow_crib", ()->new CribBlock(DyeColor.WHITE, ezKey("yellow_crib")));
+    public static final BlockHelper<BedBlock> LimeCrib = createHelper("lime_crib", ()->new CribBlock(DyeColor.WHITE, ezKey("lime_crib")));
+    public static final BlockHelper<BedBlock> PinkCrib = createHelper("pink_crib", ()->new CribBlock(DyeColor.WHITE, ezKey("pink_crib")));
+    public static final BlockHelper<BedBlock> GrayCrib = createHelper("gray_crib", ()->new CribBlock(DyeColor.WHITE, ezKey("gray_crib")));
+    public static final BlockHelper<BedBlock> LightGrayCrib = createHelper("light_gray_crib", ()->new CribBlock(DyeColor.WHITE, ezKey("light_gray_crib")));
+    public static final BlockHelper<BedBlock> CyanCrib = createHelper("cyan_crib", ()->new CribBlock(DyeColor.WHITE, ezKey("cyan_crib")));
+    public static final BlockHelper<BedBlock> PurpleCrib = createHelper("purple_crib", ()->new CribBlock(DyeColor.WHITE, ezKey("purple_crib")));
+    public static final BlockHelper<BedBlock> BlueCrib = createHelper("blue_crib", ()->new CribBlock(DyeColor.WHITE, ezKey("blue_crib")));
+    public static final BlockHelper<BedBlock> BrownCrib = createHelper("brown_crib", ()->new CribBlock(DyeColor.WHITE, ezKey("brown_crib")));
+    public static final BlockHelper<BedBlock> GreenCrib = createHelper("green_crib", ()->new CribBlock(DyeColor.WHITE, ezKey("green_crib")));
+    public static final BlockHelper<BedBlock> RedCrib = createHelper("red_crib", ()->new CribBlock(DyeColor.WHITE, ezKey("red_crib")));
+    public static final BlockHelper<BedBlock> BlackCrib = createHelper("black_crib", ()->new CribBlock(DyeColor.WHITE, ezKey("black_crib")));
 
     private static BlockBehaviour.Properties ezKey(String name){
         return BlockBehaviour.Properties.of().setId(ResourceKey.create(BuiltInRegistries.BLOCK.key(), Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)));

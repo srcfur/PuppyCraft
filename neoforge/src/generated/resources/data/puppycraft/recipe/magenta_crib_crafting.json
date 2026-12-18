@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "l": "#minecraft:logs",
+    "w": "minecraft:magenta_wool"
+  },
+  "pattern": [
+    "w",
+    "l"
+  ],
+  "result": {
+    "id": "puppycraft:magenta_crib"
+  }
+}

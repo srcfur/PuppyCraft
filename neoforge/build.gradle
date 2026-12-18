@@ -18,11 +18,20 @@ repositories{
             includeGroup "maven.modrinth"
         }
     }
+    maven {
+        url = uri("https://maven.pkg.github.com/srcfur/SourceLibrary")
+        credentials {
+            username = project.findProperty("gpr.user") ?: System.getenv("GITHUB_ACTOR")
+            password = project.findProperty("gpr.key") ?: System.getenv("GITHUB_TOKEN")
+        }
+    }
 }
 
 dependencies {
     implementation("com.srcfur:badhygiene-neoforge:26.1.2-${bad_hygiene_version}")
     implementation "maven.modrinth:trinkets-updated:${trinkets_version}"
+    implementation group: "com.srcfur", name: "srclib-neoforge", version: "${minecraft_version}-${srclib_version}"
+    jarJar(group: "com.srcfur", name: "srclib-neoforge", version: "${minecraft_version}-${srclib_version}")
     runtimeOnly "maven.modrinth:2MgfuPip:WQGs48qF"
 }
 
