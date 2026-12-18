@@ -6,8 +6,8 @@
     "w": "minecraft:green_wool"
   },
   "pattern": [
-    "w",
-    "l"
+    "www",
+    "lll"
   ],
   "result": {
     "id": "puppycraft:green_crib"

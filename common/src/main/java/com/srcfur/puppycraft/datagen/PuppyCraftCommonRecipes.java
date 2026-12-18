@@ -80,7 +80,7 @@ public class PuppyCraftCommonRecipes extends RecipeProvider {
             Item wool = registries.lookupOrThrow(BuiltInRegistries.ITEM.key()).getOrThrow(ResourceKey.create(BuiltInRegistries.ITEM.key(), Identifier.withDefaultNamespace(color.getName() + "_wool"))).value();
             Item crib = registries.lookupOrThrow(BuiltInRegistries.ITEM.key()).getOrThrow(ResourceKey.create(BuiltInRegistries.ITEM.key(), Identifier.fromNamespaceAndPath(Constants.MOD_ID, color.getName() + "_crib"))).value();
             ShapedRecipeBuilder.shaped(registries.lookupOrThrow(Registries.ITEM), RecipeCategory.DECORATIONS, crib)
-                    .pattern("w").pattern("l")
+                    .pattern("www").pattern("lll")
                     .define('w', wool)
                     .define('l', Ingredient.of(registries.lookupOrThrow(BuiltInRegistries.ITEM.key()).getOrThrow(ItemTags.LOGS)))
                     .unlockedBy(getHasName(wool), has(wool)).save(output, Constants.MOD_ID + ":" + color.getName() + "_crib_crafting");

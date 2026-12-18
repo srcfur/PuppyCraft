@@ -6,8 +6,8 @@
     "w": "minecraft:cyan_wool"
   },
   "pattern": [
-    "w",
-    "l"
+    "www",
+    "lll"
   ],
   "result": {
     "id": "puppycraft:cyan_crib"
