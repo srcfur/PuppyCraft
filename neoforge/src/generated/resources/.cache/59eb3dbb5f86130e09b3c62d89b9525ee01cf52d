@@ -1,4 +1,19 @@
-// 26.1.2	2026-12-13T15:30:05.3171018	Loot Tables
+// 26.1.2	2026-12-18T18:27:30.9740741	Loot Tables
 eea27b5e2fbee8d4da06d17c54acae5d4f7069e0 data/puppycraft/loot_table/barrels/nursery.json
+b0988d0a0c6b15077764c2bfa7fef29b42e367eb data/puppycraft/loot_table/blocks/black_crib.json
+faae9e942931f06a3326a0bcd00de1409825402a data/puppycraft/loot_table/blocks/blue_crib.json
+114dca4be609e7c273882163c3a8ae52a0f80d17 data/puppycraft/loot_table/blocks/brown_crib.json
+f698f8be21e5944e9b93ffb385eab486d586eb24 data/puppycraft/loot_table/blocks/cyan_crib.json
+36ea7f14b71b01554417824f34f6926893503459 data/puppycraft/loot_table/blocks/gray_crib.json
+9c6e874194886fe58deb72b2e89e09a6d2909018 data/puppycraft/loot_table/blocks/green_crib.json
+bc7f921bca67b33eb2c2499137c20a723c80e7aa data/puppycraft/loot_table/blocks/light_blue_crib.json
+c035f040e91824952726ab5db5d74ca5c5389c39 data/puppycraft/loot_table/blocks/light_gray_crib.json
+41873bd48594d5bc904b43f9efca16984545b598 data/puppycraft/loot_table/blocks/lime_crib.json
+e348b89c7b177854f3433c8c0c24eb3170769e48 data/puppycraft/loot_table/blocks/magenta_crib.json
+025d51faf330e90705a17f92d9709433db115202 data/puppycraft/loot_table/blocks/orange_crib.json
+963da50b7b2866ddf633963052f0a60b7dd8f37c data/puppycraft/loot_table/blocks/pink_crib.json
+b3a65c1999bc27e7cbb8654b7227da0b6393a980 data/puppycraft/loot_table/blocks/purple_crib.json
+2037b145b7186c3b2bc3a6a73327eb2147f93b85 data/puppycraft/loot_table/blocks/red_crib.json
 8d12a979b1b659fb2b3a71bc618043c41a7e599f data/puppycraft/loot_table/blocks/seasalt.json
 2dd26eea9c74db3a986ef567a8f212d0395d36d5 data/puppycraft/loot_table/blocks/white_crib.json
+6551a8934a784156544bda427ac19c46d512c14b data/puppycraft/loot_table/blocks/yellow_crib.json

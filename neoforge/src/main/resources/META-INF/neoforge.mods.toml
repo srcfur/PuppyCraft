@@ -11,7 +11,7 @@ displayURL="https://modrinth.com/mod/puppy-craft" #optional (displayed in the mo
 logoFile="${mod_id}.png" #optional
 credits="${credits}" #optional
 authors = "${mod_author}" #optional
-description = '''${description}\nJoin our fluxer! https://fluxer.gg/0G3Vmb3m''' #mandatory (Supports multiline text)
+description = '''${description}''' #mandatory (Supports multiline text)
 [[mixins]]
 config = "${mod_id}.mixins.json"
 [[mixins]]

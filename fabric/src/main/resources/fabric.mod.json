@@ -10,7 +10,6 @@
     "contact": {
         "homepage": "https://modrinth.com/mod/puppy-craft",
         "sources": "https://github.com/srcfur/PuppyCraft",
-        "irc": "https://fluxer.gg/0G3Vmb3m",
         "issues": "https://github.com/srcfur/PuppyCraft/issues"
     },
     "license": "${license}",
