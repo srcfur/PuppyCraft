@@ -65,7 +65,7 @@ public class PuppyCraftFabric implements ModInitializer {
                 ModPlacedFeatures.SEA_SALT_PLACED
         );
 
-        PlayerPeeSelf.EVENT.register(event-> PuppyCraftCommon.API.getPuppyPlayer(event).peeSelf() ? InteractionResult.CONSUME : InteractionResult.PASS);
+        PlayerPeeSelf.EVENT.register(event-> PuppyCraftCommon.API.getPuppyPlayer(event).peeSelf(true) ? InteractionResult.CONSUME : InteractionResult.PASS);
         PlayerPoopSelf.EVENT.register(event-> PuppyCraftCommon.API.getPuppyPlayer(event).poopSelf() ? InteractionResult.CONSUME : InteractionResult.PASS);
 
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "puppycraft"), FabricCreativeModeTab.builder()

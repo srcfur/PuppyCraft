@@ -91,6 +91,12 @@
   "puppycraft.cg.changesoiled": " puts you into a mushy ",
   "puppycraft.cg.changefull": " puts you into a full ",
 
+  "puppycraft.flavor.dribbletext0": "You feel a little dribble...",
+  "puppycraft.flavor.dribbletext1": "A smidge of warmth grows in your pants...",
+  "puppycraft.flavor.dribbletext2": "It's a little less chilly...",
+  "puppycraft.flavor.dribbletext3": "A wet spot grows...",
+  "puppycraft.flavor.dribbletext4": "You feel a twitch and a bit of moisture...",
+  "puppycraft.flavor.dribbletext5": "You feel a little wetter...",
 
   "puppycraft.configuration.urinemeter": "Legacy Urine Bar",
   "puppycraft.configuration.deminuo": "Regression Mechanics",

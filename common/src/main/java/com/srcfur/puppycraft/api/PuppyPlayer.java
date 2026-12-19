@@ -60,10 +60,12 @@ public abstract class PuppyPlayer {
         }
         return Optional.empty();
     }
-    public boolean peeSelf(){
-        impactMaturity(-75); //Base maturity loss relatively low
+    public boolean peeSelf(boolean affectMaturity){
+        if(affectMaturity)
+            impactMaturity(-75); //Base maturity loss relatively low
         if(getDiaper().isEmpty()) return false;
-        impactMaturity(-175); //Big babies obviously use their diapers :P
+        if(affectMaturity)
+            impactMaturity(-175); //Big babies obviously use their diapers :P
         ItemStack diaper = getDiaper().get();
         diaper.setDamageValue(Math.min(diaper.getDamageValue() + getHygiene().getBladder(), diaper.getMaxDamage()));
         if(diaper.getDamageValue() == diaper.getMaxDamage())

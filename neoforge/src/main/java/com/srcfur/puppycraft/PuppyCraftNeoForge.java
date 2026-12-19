@@ -56,7 +56,7 @@ public class PuppyCraftNeoForge {
         Constants.LOG.info("Hello NeoForge world!");
         PuppyCraftCommon.init();
         eventBus.addListener(PuppyCraftNeoForge::registerHelpers);
-        NeoForge.EVENT_BUS.addListener(PlayerPeeSelfEvent.class, event -> event.setCanceled(PuppyCraftCommon.API.getPuppyPlayer(event.getEntity()).peeSelf()));
+        NeoForge.EVENT_BUS.addListener(PlayerPeeSelfEvent.class, event -> event.setCanceled(PuppyCraftCommon.API.getPuppyPlayer(event.getEntity()).peeSelf(true)));
         NeoForge.EVENT_BUS.addListener(PlayerSoilSelfEvent.class, event -> event.setCanceled(PuppyCraftCommon.API.getPuppyPlayer(event.getEntity()).poopSelf()));
         eventBus.addListener(PuppyCraftNeoForge::buildContentsCreative);
     }

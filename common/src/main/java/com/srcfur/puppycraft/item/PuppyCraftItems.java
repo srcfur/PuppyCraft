@@ -80,7 +80,7 @@ public class PuppyCraftItems {
     public static ItemHelper<DiaperItem> SubspaceDiaper = diaper("subspacediaper", "subspace", DiaperFamilies.PHIGHTING, DiaperCapacityMega);
 
     public static ItemHelper<Item> PiddlePacifier = createHelper("piddle_pacifier", ()->
-            new Item(ezKey("piddle_pacifier")
+            new PiddlePantsPacifier(ezKey("piddle_pacifier")
                     .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD)
                             .setEquipSound(SoundEvents.ARMOR_EQUIP_GENERIC)
                             .setDamageOnHurt(false)
