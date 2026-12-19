@@ -25,7 +25,7 @@ public class PiddlePantsPacifier extends Item {
         super.inventoryTick(itemStack, level, owner, slot);
         if(owner instanceof Player){
             PuppyPlayer plr = PuppyCraftCommon.API.getPuppyPlayer((Player) owner);
-            if(plr.getPlayer().getInventory().getItem(103) == itemStack){
+            if(slot == EquipmentSlot.HEAD){
                 if(plr.getHygiene().getBladder() > 0){
                     if(!level.isClientSide()){
                         if (!BadHygieneCommon.API.onPlayerPeedSelf(plr.getPlayer())) {
@@ -35,7 +35,7 @@ public class PiddlePantsPacifier extends Item {
                         }
                         plr.getHygiene().setBladder(0);
                     }
-                    else if(lastTickThatHadLeakNotice < level.getGameTime() + 300 && level.getRandom().nextInt(10) > 7 && level.getGameTime() % 20 == 0){
+                    else if(lastTickThatHadLeakNotice < level.getGameTime() + 300 && level.getRandom().nextInt(10) > 7){
                         plr.getPlayer().sendOverlayMessage(Component.translatable("puppycraft.flavor.dribblepee" + level.getRandom().nextInt(5)));
                         lastTickThatHadLeakNotice = level.getGameTime();
                     }

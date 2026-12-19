@@ -61,14 +61,14 @@ public abstract class PuppyPlayer {
         return Optional.empty();
     }
     public boolean peeSelf(boolean affectMaturity){
-        if(affectMaturity)
+        if(getHygiene().getBladder() > 5)
             impactMaturity(-75); //Base maturity loss relatively low
         if(getDiaper().isEmpty()) return false;
-        if(affectMaturity)
+        if(getHygiene().getBladder() > 5)
             impactMaturity(-175); //Big babies obviously use their diapers :P
         ItemStack diaper = getDiaper().get();
         diaper.setDamageValue(Math.min(diaper.getDamageValue() + getHygiene().getBladder(), diaper.getMaxDamage()));
-        if(diaper.getDamageValue() == diaper.getMaxDamage())
+        if(diaper.getDamageValue() == diaper.getMaxDamage() && getHygiene().getBladder() > 5)
             player.sendSystemMessage(Component.empty().append(diaper.getDisplayName()).append(Component.literal(" is full...")));
         else
             return true;
