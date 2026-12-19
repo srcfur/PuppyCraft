@@ -34,7 +34,7 @@ public abstract class PuppyCraftAPI {
                 return true;
             }else{
                 if(self.getItemInHand(hand).getItem() instanceof DiaperItem){
-                    self.setItemInHand(hand, ChangeLittleDiaper(getPuppyPlayer(target), self.getItemInHand(hand)));
+                    self.setItemInHand(hand, ChangeLittleDiaper(getPuppyPlayer(self), getPuppyPlayer(target), self.getItemInHand(hand)));
                     return true;
                 }
             }
@@ -66,8 +66,8 @@ public abstract class PuppyCraftAPI {
     ///Returns old diaper
     public ItemStack ChangeLittleDiaper(PuppyPlayer cg, PuppyPlayer little, ItemStack diaper){
         TrinketAttachment attachment = TrinketsApi.getAttachment(little.getPlayer());
-        ItemStack stack = attachment.getInventory("diaper").getItem(0).copy();
-        attachment.getInventory("diaper").setItem(0, diaper);
+        ItemStack stack = attachment.getInventory("legs/diaper").getItem(0).copy();
+        attachment.getInventory("legs/diaper").setItem(0, diaper);
 
         boolean isWet = diaper.getDamageValue() > 0;
         boolean isSoiled = diaper.getOrDefault(BadHygieneDataComponents.Soiled.get(), false);
