@@ -34,12 +34,15 @@ public abstract class PuppyPlayer {
     public abstract void setBlacklistedCaretaker(Player plr, boolean state);
     public abstract Set<UUID> blacklistedCaretakers();
 
+    public abstract void setBeingHeld(Optional<Player> plr);
+    public abstract boolean isBeingHeld();
+
     public boolean canTakeCareOf(Player little){
-        return PuppyCraftCommon.API.getPuppyPlayer(little).canBeTakenCareOf(getPlayer());
+        return PuppyCraftCommon.API.getPuppyPlayer(little).canBeTakenCareOf(getPlayer()) && isCaretaker();
     }
 
     public boolean canBeTakenCareOf(Player carer){
-        return !blacklistedCaretakers().contains(carer.getUUID());
+        return !blacklistedCaretakers().contains(carer.getUUID()) && !isCaretaker();
     }
 
     public Player getPlayer(){
@@ -83,6 +86,8 @@ public abstract class PuppyPlayer {
         return true;
     }
     public void impactMaturity(int score){
+        if(isCaretaker())
+            return; //Caretakers are considered mature, no matter what they do :3. (This also allows as a way for ab's to unenroll in this system!)
         setMaturity(Math.clamp(getMaturity() + score, PuppyCraftCommon.MinimumMaturity, PuppyCraftCommon.MaximumMaturity));
         if(score > 0 || getMaturity() > 10000)return;
         int inconduration = 1200;

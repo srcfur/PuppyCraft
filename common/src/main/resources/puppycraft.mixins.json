@@ -8,7 +8,8 @@
     "FountainOfYouthDropinMixin",
     "ReallyStupidGamePacketHijackMixin",
     "SuperEvilSleepMixin",
-    "WashingMachineEntityMixin"
+    "WashingMachineEntityMixin",
+    "RidingMixin"
   ],
   "client": [
     "DiaperBagCountMixin"

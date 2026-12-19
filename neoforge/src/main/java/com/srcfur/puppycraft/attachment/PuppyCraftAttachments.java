@@ -27,4 +27,9 @@ public class PuppyCraftAttachments {
             ()-> AttachmentType.<Boolean>builder(()->false).serialize(Codec.BOOL.fieldOf("caretaker")).sync(ByteBufCodecs.BOOL).copyOnDeath().build());
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<List<UUID>>> CaretakerBlacklist = Attachments.register("caretakerlist", ()-> AttachmentType.<List<UUID>>builder(()->List.of())
             .serialize(UUIDUtil.CODEC.listOf().fieldOf("caretakerlist")).copyOnDeath().build());
+
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<UUID>> BeingHeldBy = Attachments.register("caretakerholder", ()-> AttachmentType.<UUID>builder(UUID::randomUUID)
+            .serialize(UUIDUtil.CODEC.fieldOf("caretakerholder")).sync(UUIDUtil.STREAM_CODEC).build());
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> IsBeingHeld = Attachments.register("isbeingheld", ()->
+            AttachmentType.builder(()->false).serialize(Codec.BOOL.fieldOf("isbeingheld")).sync(ByteBufCodecs.BOOL).build());
 }

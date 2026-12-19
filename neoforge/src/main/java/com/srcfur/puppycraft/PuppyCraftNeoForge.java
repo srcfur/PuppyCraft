@@ -12,6 +12,8 @@ import com.srcfur.puppycraft.item.PuppyCraftItems;
 import com.srcfur.puppycraft.item.diaper.DiaperItem;
 import com.srcfur.puppycraft.item.diaperbag.DiaperBagData;
 import com.srcfur.puppycraft.utility.*;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -30,6 +32,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.RegisterEvent;
@@ -162,6 +165,7 @@ public class PuppyCraftNeoForge {
                 }
         );
     }
+
     private static ItemStack creativeDiaperBagStack(DiaperItem diaper){
         ItemStack stack = new ItemStack(PuppyCraftItems.DiaperBag.get());
         ArrayList<ItemStack> inventory = new ArrayList<>();
