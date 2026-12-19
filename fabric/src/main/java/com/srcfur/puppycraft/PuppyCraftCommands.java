@@ -36,6 +36,7 @@ public class PuppyCraftCommands {
 
     private static int setBlacklist(CommandSourceStack src, ServerPlayer target, boolean state) throws CommandSyntaxException {
         ServerPlayer self = src.getPlayerOrException();
+        self.sendSystemMessage(Component.literal("Currently the blacklist is broken for fabric :<"));
         PuppyCraftCommon.API.getPuppyPlayer(self).setBlacklistedCaretaker(target, state);
         Component component = Component.literal(" can no longer take care of you.");
         if (PuppyCraftCommon.API.getPuppyPlayer(self).canBeTakenCareOf(target)) {
