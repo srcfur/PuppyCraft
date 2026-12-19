@@ -10,7 +10,8 @@
     "SuperEvilSleepMixin",
     "WashingMachineEntityMixin",
     "RidingMixin",
-    "PlayerMixin"
+    "PlayerMixin",
+    "EntityMixin"
   ],
   "client": [
     "DiaperBagCountMixin",

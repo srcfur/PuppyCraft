@@ -13,10 +13,14 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.block.Block;
 
 import java.util.function.Supplier;
@@ -74,6 +78,14 @@ public class PuppyCraftItems {
     public static ItemHelper<DiaperItem> MegaMaxDiaper = diaper("megamaxdiaper", "mega", DiaperFamilies.MEGAMAX, DiaperCapacityMega);
     public static ItemHelper<DiaperItem> PullUpDiaper = diaper("pullupdiaper", "pullup", DiaperFamilies.PULLUPS, 2 * (DiaperCapacityMedical / 3));
     public static ItemHelper<DiaperItem> SubspaceDiaper = diaper("subspacediaper", "subspace", DiaperFamilies.PHIGHTING, DiaperCapacityMega);
+
+    public static ItemHelper<Item> PiddlePacifier = createHelper("piddle_pacifier", ()->
+            new Item(ezKey("piddle_pacifier")
+                    .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD)
+                            .setEquipSound(SoundEvents.ARMOR_EQUIP_GENERIC)
+                            .setDamageOnHurt(false)
+                            .setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "piddle_pacifier")))
+                            .build())));
 
     private static ItemHelper<Item> simple(String name){
         return createHelper(name, ()->new Item(ezKey(name)));

@@ -46,6 +46,7 @@ public class PuppyCraftLootTableProvider extends SimpleFabricLootTableSubProvide
                                         .add(LootItem.lootTableItem(Items.CARROT).setWeight(5))
                                         .add(LootItem.lootTableItem(Items.APPLE).setWeight(5))
                                         .add(LootItem.lootTableItem(Items.COOKIE).setWeight(5))
+                                        .add(LootItem.lootTableItem(PuppyCraftItems.PiddlePacifier.get()).setWeight(1))
                         ));
     }
 
