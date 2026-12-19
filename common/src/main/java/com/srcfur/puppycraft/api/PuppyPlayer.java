@@ -16,6 +16,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
 
 public abstract class PuppyPlayer {
     private Player player;
@@ -25,6 +27,20 @@ public abstract class PuppyPlayer {
 
     public abstract void setMaturity(int maturity);
     public abstract int getMaturity();
+
+    public abstract void setIsCaretaker(boolean cg);
+    public abstract boolean isCaretaker();
+
+    public abstract void setBlacklistedCaretaker(Player plr, boolean state);
+    public abstract Set<UUID> blacklistedCaretakers();
+
+    public boolean canTakeCareOf(Player little){
+        return PuppyCraftCommon.API.getPuppyPlayer(little).canBeTakenCareOf(getPlayer());
+    }
+
+    public boolean canBeTakenCareOf(Player carer){
+        return !blacklistedCaretakers().contains(carer.getUUID());
+    }
 
     public Player getPlayer(){
         return player;

@@ -4,6 +4,10 @@ import com.srcfur.puppycraft.api.PuppyPlayer;
 import com.srcfur.puppycraft.attachment.PuppyCraftAttachments;
 import net.minecraft.world.entity.player.Player;
 
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+
 public class PuppyPlayerNeoForge extends PuppyPlayer {
     public PuppyPlayerNeoForge(Player plr) {
         super(plr);
@@ -18,4 +22,33 @@ public class PuppyPlayerNeoForge extends PuppyPlayer {
     public int getMaturity() {
         return getPlayer().getData(PuppyCraftAttachments.Maturity.get());
     }
+
+    @Override
+    public void setIsCaretaker(boolean cg) {
+        getPlayer().setData(PuppyCraftAttachments.IsCaretaker, cg);
+    }
+
+    @Override
+    public boolean isCaretaker() {
+        return getPlayer().getData(PuppyCraftAttachments.IsCaretaker);
+    }
+
+    @Override
+    public void setBlacklistedCaretaker(Player plr, boolean state) {
+        Set<UUID> idset = Set.copyOf(getPlayer().getData(PuppyCraftAttachments.CaretakerBlacklist));
+        if(idset.contains(plr.getUUID()) != state){
+            if(state){
+                idset.add(plr.getUUID());
+            }else{
+                idset.remove(plr.getUUID());
+            }
+        }
+        plr.setData(PuppyCraftAttachments.CaretakerBlacklist, idset.stream().toList());
+    }
+
+    @Override
+    public Set<UUID> blacklistedCaretakers() {
+        return Set.copyOf(getPlayer().getData(PuppyCraftAttachments.CaretakerBlacklist));
+    }
+
 }
