@@ -9,10 +9,13 @@
     "ReallyStupidGamePacketHijackMixin",
     "SuperEvilSleepMixin",
     "WashingMachineEntityMixin",
-    "RidingMixin"
+    "RidingMixin",
+    "PlayerMixin"
   ],
   "client": [
-    "DiaperBagCountMixin"
+    "DiaperBagCountMixin",
+    "PuppyCraftAvatarMixin",
+    "AvatarRendererMixin"
   ],
   "server": [
   ],
