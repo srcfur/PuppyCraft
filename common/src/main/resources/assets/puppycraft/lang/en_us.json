@@ -80,6 +80,18 @@
 
   "puppycraft.diaper_soiling": "Pooping Pants",
 
+  "puppycraft.cg.diaperchecked": "You feel someone pull the back of your waistband...",
+  "puppycraft.cg.diaperwasfull": "'s diaper feels warm, and stinks...",
+  "puppycraft.cg.diaperwaswet": "'s diaper feels warm.",
+  "puppycraft.cg.diaperwassoiled": "'s diaper stinks...",
+  "puppycraft.cg.diaperwasdry": "'s diaper seems clean!",
+  "puppycraft.cg.hasnodiaperon": " is not wearing a diaper.",
+  "puppycraft.cg.changedry": " puts you into a new ",
+  "puppycraft.cg.changewet": " puts you into a wet ",
+  "puppycraft.cg.changesoiled": " puts you into a mushy ",
+  "puppycraft.cg.changefull": " puts you into a full ",
+
+
   "puppycraft.configuration.urinemeter": "Legacy Urine Bar",
   "puppycraft.configuration.deminuo": "Regression Mechanics",
 
