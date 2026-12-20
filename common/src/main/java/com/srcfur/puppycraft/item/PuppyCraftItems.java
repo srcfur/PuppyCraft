@@ -6,6 +6,7 @@ import com.srcfur.puppycraft.datacomponent.PuppyCraftDataComponents;
 import com.srcfur.puppycraft.fluid.PuppyCraftFluids;
 import com.srcfur.puppycraft.item.diaper.DiaperFamilies;
 import com.srcfur.puppycraft.item.diaper.DiaperItem;
+import com.srcfur.puppycraft.item.diaper.DiaperTrash;
 import com.srcfur.puppycraft.item.diaperbag.DiaperBag;
 import com.srcfur.puppycraft.utility.BlockHelper;
 import com.srcfur.puppycraft.utility.ItemHelper;
@@ -41,7 +42,7 @@ public class PuppyCraftItems {
     public static ItemHelper<Item> CheapDiaperCore = simple("cheapdiapercore");
     public static ItemHelper<Item> DiaperBackSheet = simple("clothbacksheet");
     public static ItemHelper<DiaperBag> DiaperBag = createHelper("diaper_bag", ()->new DiaperBag(ezKey("diaper_bag").stacksTo(1)));
-    public static ItemHelper<Item> DiaperTrash = simple("balled_diaper");
+    public static ItemHelper<Item> DiaperTrash = createHelper("balled_diaper", ()->new DiaperTrash(ezKey("balled_diaper").stacksTo(1)));
     public static ItemHelper<LaxativeCookie> LaxativeCookie = createHelper("laxative_cookie", ()->new LaxativeCookie(ezKey("laxative_cookie").food(new FoodProperties(10, 10, true))));
     public static ItemHelper<Item> NormalDiaperCore = simple("diapercore");
     public static ItemHelper<Item> PremiumDiaperCore = simple("threediapercore");
@@ -69,6 +70,8 @@ public class PuppyCraftItems {
     public static ItemHelper<BlockItem> GreenCrib = block("green_crib", PuppyCraftBlocks.GreenCrib);
     public static ItemHelper<BlockItem> RedCrib = block("red_crib", PuppyCraftBlocks.RedCrib);
     public static ItemHelper<BlockItem> BlackCrib = block("black_crib", PuppyCraftBlocks.BlackCrib);
+
+    public static ItemHelper<BlockItem> DiaperPail = block("diaper_pail", PuppyCraftBlocks.DiaperPail);
 
     //Diapers
     public static ItemHelper<DiaperItem> BunnyHoppsDiaper = diaper("bunnyhoppsdiaper", "bunnyhopps", DiaperFamilies.BUNNYHOPPS, DiaperCapacityMega);

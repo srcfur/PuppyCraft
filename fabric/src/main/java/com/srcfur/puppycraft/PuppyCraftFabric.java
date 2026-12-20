@@ -1,10 +1,13 @@
 package com.srcfur.puppycraft;
 
+import com.srcfur.badhygiene.BadHygieneConstants;
 import com.srcfur.badhygiene.event.PlayerPeeSelf;
 import com.srcfur.badhygiene.event.PlayerPoopSelf;
 import com.srcfur.puppycraft.attachment.PuppyCraftAttachments;
 import com.srcfur.puppycraft.block.PuppyCraftBlocks;
 import com.srcfur.puppycraft.block.entity.PuppyCraftBlockEntities;
+import com.srcfur.puppycraft.client.PuppyCraftMenus;
+import com.srcfur.puppycraft.client.menus.DiaperPailMenu;
 import com.srcfur.puppycraft.datacomponent.PuppyCraftDataComponents;
 import com.srcfur.puppycraft.datagen.worldgen.ModPlacedFeatures;
 import com.srcfur.puppycraft.fluid.PuppyCraftFluids;
@@ -25,6 +28,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -95,6 +100,9 @@ public class PuppyCraftFabric implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(server ->
                 server.getPlayerList().getPlayers().forEach(serverPlayer ->
                         PuppyCraftCommon.API.LittleCarryCheck(serverPlayer)));
+
+        PuppyCraftMenus.DiaperPailMenu = Registry.register(BuiltInRegistries.MENU, Identifier.fromNamespaceAndPath(BadHygieneConstants.MOD_ID, "diaperpailmenu"), new MenuType<>(DiaperPailMenu::new, FeatureFlags.VANILLA_SET));
+
     }
     private static BlockEntityProperties<BlockEntity> registerBlockEntity(Identifier id, Supplier<BlockEntityProperties<BlockEntity>> type){
         BlockEntityProperties<BlockEntity> props = type.get();

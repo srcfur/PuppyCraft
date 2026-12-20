@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "puppycraft:cheapdiaper",
+    "puppycraft:medicaldiaper",
+    "puppycraft:subspacediaper",
+    "puppycraft:bunnyhoppsdiaper",
+    "puppycraft:megamaxdiaper",
+    "puppycraft:pullupdiaper",
+    "puppycraft:clothdiaper"
+  ]
+}

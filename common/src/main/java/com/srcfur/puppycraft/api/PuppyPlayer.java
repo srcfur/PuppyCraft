@@ -5,6 +5,8 @@ import com.srcfur.badhygiene.api.AbstractHygienePlayer;
 import com.srcfur.badhygiene.component.BadHygieneDataComponents;
 import com.srcfur.badhygiene.effect.BadHygieneEffects;
 import com.srcfur.puppycraft.PuppyCraftCommon;
+import com.srcfur.puppycraft.datacomponent.PuppyCraftDataComponents;
+import com.srcfur.puppycraft.item.diaper.DiaperData;
 import com.srcfur.puppycraft.item.diaper.DiaperItem;
 import eu.pb4.trinkets.api.TrinketSlotAccess;
 import eu.pb4.trinkets.api.TrinketsApi;
@@ -68,6 +70,8 @@ public abstract class PuppyPlayer {
             impactMaturity(-175); //Big babies obviously use their diapers :P
         ItemStack diaper = getDiaper().get();
         diaper.setDamageValue(Math.min(diaper.getDamageValue() + getHygiene().getBladder(), diaper.getMaxDamage()));
+        DiaperData data = diaper.getOrDefault(PuppyCraftDataComponents.UsedDiaperData.get(), new DiaperData("", "", false, false, false));
+        diaper.set(PuppyCraftDataComponents.UsedDiaperData.get(), new DiaperData(getPlayer().getGameProfile().name(), diaper.getItemName().getString(), true, data.wasSoiled(), diaper.getDamageValue() == diaper.getMaxDamage()));
         if(diaper.getDamageValue() == diaper.getMaxDamage() && getHygiene().getBladder() > 5)
             player.sendSystemMessage(Component.empty().append(diaper.getDisplayName()).append(Component.literal(" is full...")));
         else
@@ -81,6 +85,8 @@ public abstract class PuppyPlayer {
         ItemStack diaper = getDiaper().get();
         diaper.set(BadHygieneDataComponents.Soiled.get(), true);
         getHygiene().impactHygiene(-1000);
+        DiaperData data = diaper.getOrDefault(PuppyCraftDataComponents.UsedDiaperData.get(), new DiaperData("", "", false, false, false));
+        diaper.set(PuppyCraftDataComponents.UsedDiaperData.get(), new DiaperData(getPlayer().getGameProfile().name(), diaper.getItemName().getString(), data.wasWet(), true, data.wasFull()));
         for(Player player1 : player.level().players()){
             if(player1.position().distanceTo(player.position()) > 8) continue;
             player1.sendSystemMessage(Component.empty().append(player.getDisplayName()).append(" soils their ").append(diaper.getDisplayName()));

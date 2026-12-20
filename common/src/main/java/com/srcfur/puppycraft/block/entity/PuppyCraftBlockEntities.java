@@ -36,6 +36,7 @@ public class PuppyCraftBlockEntities {
             PuppyCraftBlocks.GreenCrib,
             PuppyCraftBlocks.RedCrib,
             PuppyCraftBlocks.BlackCrib));
+    public static final BlockEntityHelper<DiaperPailEntity> DiaperPail = createHelper("diaperpail", DiaperPailEntity::new, List.of(PuppyCraftBlocks.DiaperPail));
     private static <R extends BlockEntity> BlockEntityHelper<R> createHelper(String name, BiFunction<BlockPos, BlockState, R> factory, List<BlockHelper<?>> blocks){
         return new BlockEntityHelper<>(Identifier.fromNamespaceAndPath(Constants.MOD_ID, name), factory, blocks);
     }

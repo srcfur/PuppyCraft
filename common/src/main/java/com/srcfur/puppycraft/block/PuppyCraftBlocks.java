@@ -39,6 +39,8 @@ public class PuppyCraftBlocks {
     public static final BlockHelper<BedBlock> RedCrib = createHelper("red_crib", ()->new CribBlock(DyeColor.WHITE, ezKey("red_crib")));
     public static final BlockHelper<BedBlock> BlackCrib = createHelper("black_crib", ()->new CribBlock(DyeColor.WHITE, ezKey("black_crib")));
 
+    public static final BlockHelper<DiaperPailBlock> DiaperPail = createHelper("diaper_pail", ()->new DiaperPailBlock(ezKey("diaper_pail")));
+
     private static BlockBehaviour.Properties ezKey(String name){
         return BlockBehaviour.Properties.of().setId(ResourceKey.create(BuiltInRegistries.BLOCK.key(), Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)));
     }
