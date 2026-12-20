@@ -1,6 +1,7 @@
 package com.srcfur.puppycraft.client.menus;
 
 import com.srcfur.puppycraft.client.PuppyCraftMenus;
+import com.srcfur.puppycraft.item.PuppyCraftItems;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -19,9 +20,17 @@ public class DiaperPailMenu extends AbstractContainerMenu {
         this.addPlayerInventory(playerInventory);
         this.data = data;
         for(int i = 0; i < 8; i++){
-            this.addSlot(new Slot(entity, i, 7 + 18 * i, 8));
+            this.addSlot(new Slot(entity, i, 7 + 18 * i, 8) {
+                @Override
+                public boolean mayPlace(ItemStack itemStack) {
+                    return itemStack.getItem() == PuppyCraftItems.DiaperTrash.get();
+                }
+            });
         }
-        this.addSlot(new Slot(entity, 8, 152, 28));
+        this.addSlot(new Slot(entity, 8, 152, 28) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {return false;}
+        });
         addDataSlots(data);
     }
 

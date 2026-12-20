@@ -1,0 +1,14 @@
+{
+  "multipart": [
+    { "when": { "facing": "north" }, "apply": { "model": "puppycraft:block/diaperpail", "y": 0 } },
+    { "when": { "facing": "east" }, "apply": { "model": "puppycraft:block/diaperpail", "y": 90 } },
+    { "when": { "facing": "south" }, "apply": { "model": "puppycraft:block/diaperpail", "y": 180 } },
+    { "when": { "facing": "west" }, "apply": { "model": "puppycraft:block/diaperpail", "y": 270 } },
+    { "when": { "diapers": "1" }, "apply": { "model": "puppycraft:block/diaperpailtrashpile0" } },
+    { "when": { "diapers": "2" }, "apply": { "model": "puppycraft:block/diaperpailtrashpile1" } },
+    { "when": { "diapers": "3" }, "apply": { "model": "puppycraft:block/diaperpailtrashpile2" } },
+    { "when": { "diapers": "4" }, "apply": { "model": "puppycraft:block/diaperpailtrashpile3" } },
+    { "when": { "diapers": "5" }, "apply": { "model": "puppycraft:block/diaperpailtrashpile4" } },
+    { "when": { "diapers": "6|7|8" }, "apply": { "model": "puppycraft:block/diaperpailtrashpile5" } }
+  ]
+}

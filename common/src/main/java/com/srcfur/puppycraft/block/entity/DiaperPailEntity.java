@@ -3,7 +3,10 @@ package com.srcfur.puppycraft.block.entity;
 import com.srcfur.badhygiene.block.entity.WashingMachineEntity;
 import com.srcfur.badhygiene.component.BadHygieneDataComponents;
 import com.srcfur.badhygiene.item.BadHygieneItems;
+import com.srcfur.puppycraft.block.DiaperPailBlock;
 import com.srcfur.puppycraft.client.menus.DiaperPailMenu;
+import com.srcfur.puppycraft.item.PuppyCraftItems;
+import com.srcfur.puppycraft.item.diaper.DiaperTrash;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentType;
@@ -32,7 +35,7 @@ import java.util.Optional;
 public class DiaperPailEntity extends BaseContainerBlockEntity {
     private NonNullList<ItemStack> inventory = NonNullList.withSize(9, ItemStack.EMPTY);
     public int processingTime = 0;
-    public static final int TIME_TO_PROCESS = 20 * 15; //3 minutes per diaper
+    public static final int TIME_TO_PROCESS = 20 * 180; //3 minutes per diaper
 
     ContainerData data = new ContainerData() {
         @Override
@@ -92,6 +95,13 @@ public class DiaperPailEntity extends BaseContainerBlockEntity {
     }
 
     @Override
+    public boolean canPlaceItem(int slot, ItemStack itemStack) {
+        if(slot < 8)
+            return itemStack.is(PuppyCraftItems.DiaperTrash.get()) && getSlot(slot).get().isEmpty();
+        return super.canPlaceItem(slot, itemStack);
+    }
+
+    @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.putInt("processingTime", processingTime);
@@ -106,7 +116,32 @@ public class DiaperPailEntity extends BaseContainerBlockEntity {
         return Optional.empty();
     }
 
+    public int getDiaperCount(){
+        int x = 0;
+        for(int i = 0; i < 8; i++){
+            if(!inventory.get(i).isEmpty())
+                x++;
+        }
+        return x;
+    }
+
+    public boolean popInDiaper(ItemStack stack){
+        if(!stack.is(PuppyCraftItems.DiaperTrash.get()))
+            return false;
+        for(int i = 0; i < 8; i++){
+            if(canPlaceItem(i, stack)){
+                setItem(i, stack);
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static void Tick(Level level, BlockPos blockPos, BlockState blockState, DiaperPailEntity entity) {
+        if(!level.isClientSide() && blockState.getValue(DiaperPailBlock.DIAPERSHELD) != entity.getDiaperCount()){
+            level.setBlockAndUpdate(blockPos, blockState.setValue(DiaperPailBlock.DIAPERSHELD, entity.getDiaperCount()));
+        }
+
         Optional<ItemStack> stack = entity.getNextDiaper();
         if(stack.isEmpty())
             return;
