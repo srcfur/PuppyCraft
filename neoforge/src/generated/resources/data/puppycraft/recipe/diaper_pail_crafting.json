@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "d": "minecraft:pink_dye",
+    "l": "#minecraft:logs"
+  },
+  "pattern": [
+    "l l",
+    "ldl",
+    "lll"
+  ],
+  "result": {
+    "id": "puppycraft:diaper_pail"
+  }
+}

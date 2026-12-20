@@ -1,8 +1,9 @@
-// 26.1.2	2026-12-18T18:18:13.3076005	puppycraft
+// 26.1.2	2026-12-19T23:24:25.2345195	puppycraft
 4178cdb25eda36ebc19f3e0c1e48e05b41ad866d data/puppycraft/advancement/recipes/decorations/black_crib_crafting.json
 77cc68d8ea2a8fa1dfcd0e65ceac727c926cc2dc data/puppycraft/advancement/recipes/decorations/blue_crib_crafting.json
 09ac4ce4a8352c373a3177bd9647d0a83dbaed18 data/puppycraft/advancement/recipes/decorations/brown_crib_crafting.json
 02477aaf0c5dec692c9bf3e001451b1e5ff5fe8d data/puppycraft/advancement/recipes/decorations/cyan_crib_crafting.json
+00c862d0c183bf46f4f9673b96cc6e2340618363 data/puppycraft/advancement/recipes/decorations/diaper_pail_crafting.json
 36975d257771a084fae05391141eba8619976cf3 data/puppycraft/advancement/recipes/decorations/gray_crib_crafting.json
 903168a547c544213a73fc65b3fa382cfd0c7839 data/puppycraft/advancement/recipes/decorations/green_crib_crafting.json
 722e8e108178579795030b980b98779547dbc824 data/puppycraft/advancement/recipes/decorations/light_blue_crib_crafting.json
@@ -51,6 +52,7 @@ e944fb9efbbec9200ebd906407a28e3ff4303c04 data/puppycraft/recipe/cheap_sap.json
 5b3a1bd4886218ef1c89601ad273c13b72ccad42 data/puppycraft/recipe/cyan_crib_crafting.json
 bd300f1b28abd539e5642e8f38bda1abd4429d43 data/puppycraft/recipe/diaperbag.json
 be6a77b77d4e83e7953a84b86092bdcd2db39aca data/puppycraft/recipe/diaper_backsheet_from_wool.json
+c8baddbd20ca701085dfb365640ffeb98edb0deb data/puppycraft/recipe/diaper_pail_crafting.json
 7c714acf429d63cafdd393d7df3df2f2364f61d8 data/puppycraft/recipe/gray_crib_crafting.json
 9bbb12a1b8645c4568786fbd414833805b00cc75 data/puppycraft/recipe/green_crib_crafting.json
 730cc4f3543af7667115db776bac077438fe4696 data/puppycraft/recipe/light_blue_crib_crafting.json

@@ -47,6 +47,10 @@ public class PuppyCraftCommonRecipes extends RecipeProvider {
                         .define('w', PuppyCraftItems.DiaperBackSheet.get()).unlockedBy(getHasName(PuppyCraftItems.CheapAbsorbentPolymer.get()), has(PuppyCraftItems.CheapAbsorbentPolymer.get()))
                         .save(output, Constants.MOD_ID + ":" + "puppy_pad_crafting");
 
+        ShapedRecipeBuilder.shaped(registries.lookupOrThrow(Registries.ITEM), RecipeCategory.DECORATIONS, PuppyCraftItems.DiaperPail.get())
+                .pattern("l l").pattern("ldl").pattern("lll").define('l', Ingredient.of(registries.lookupOrThrow(BuiltInRegistries.ITEM.key()).getOrThrow(ItemTags.LOGS)))
+                .define('d', Items.PINK_DYE).unlockedBy(getHasName(Items.PINK_DYE), has(Items.PINK_DYE)).save(output, Constants.MOD_ID + ":diaper_pail_crafting");
+
         var DiaperSheetAdvancement = new RecipeUnlockAdvancementBuilder();
         DiaperSheetAdvancement.unlockedBy(getHasName(Items.WHITE_WOOL), has(Items.WHITE_WOOL));
         output.accept(ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "diaper_backsheet_from_wool")), new StonecutterRecipe(new Recipe.CommonInfo(true),

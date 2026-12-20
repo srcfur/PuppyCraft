@@ -87,6 +87,7 @@ public class PuppyCraftNeoForge {
         if(event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS){
             event.accept(PuppyCraftItems.DiaperBag.get());
             event.accept(PuppyCraftItems.PuppyPad.get());
+            event.accept(PuppyCraftItems.DiaperPail.get());
         }
         if(event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS){
             event.accept(PuppyCraftItems.SeaSalt.get());
