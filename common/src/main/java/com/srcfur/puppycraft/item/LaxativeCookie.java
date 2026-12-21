@@ -1,6 +1,7 @@
 package com.srcfur.puppycraft.item;
 
-import com.srcfur.badhygiene.BadHygieneCommon;
+import com.srcfur.puppycraft.PuppyCraftCommon;
+import com.srcfur.puppycraft.api.PuppyPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -15,9 +16,9 @@ public class LaxativeCookie extends Item {
     @Override
     public ItemStack finishUsingItem(ItemStack itemStack, Level level, LivingEntity entity) {
         if(entity instanceof Player){
-            Player plr = (Player) entity;
-            BadHygieneCommon.API.getHygienePlayer(plr).setBowels(100);
-            BadHygieneCommon.API.getHygienePlayer(plr).setBladder(100);
+            PuppyPlayer plr = PuppyPlayer.of((Player) entity);
+            plr.setBowels(plr.getBowelSize() + 1);
+            plr.setBladder(plr.getBladderSize() + 1);
         }
         return super.finishUsingItem(itemStack, level, entity);
     }

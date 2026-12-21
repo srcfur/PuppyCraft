@@ -1,8 +1,6 @@
 package com.srcfur.puppycraft.block;
 
 import com.mojang.serialization.MapCodec;
-import com.srcfur.badhygiene.block.entity.BadHygieneBlockEntities;
-import com.srcfur.badhygiene.block.entity.WashingMachineEntity;
 import com.srcfur.puppycraft.block.entity.DiaperPailEntity;
 import com.srcfur.puppycraft.block.entity.PuppyCraftBlockEntities;
 import com.srcfur.puppycraft.item.PuppyCraftItems;

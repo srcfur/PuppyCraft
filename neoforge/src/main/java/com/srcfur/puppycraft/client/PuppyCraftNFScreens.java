@@ -1,9 +1,5 @@
 package com.srcfur.puppycraft.client;
 
-import com.srcfur.badhygiene.BadHygieneConstants;
-import com.srcfur.badhygiene.client.BadHygieneScreens;
-import com.srcfur.badhygiene.client.WashingMachineMenu;
-import com.srcfur.badhygiene.client.WashingMachineScreen;
 import com.srcfur.puppycraft.Constants;
 import com.srcfur.puppycraft.client.menus.DiaperPailMenu;
 import com.srcfur.puppycraft.client.screens.DiaperPailScreen;
@@ -22,7 +18,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 public class PuppyCraftNFScreens {
     private static <T extends AbstractContainerMenu> MenuType<T> registerMenu(RegisterEvent.RegisterHelper<MenuType<?>> registry, String name, MenuType.MenuSupplier<T> supplier){
         MenuType<T> menuType = new MenuType<>(supplier, FeatureFlags.VANILLA_SET);
-        registry.register(Identifier.fromNamespaceAndPath(BadHygieneConstants.MOD_ID, name), menuType);
+        registry.register(Identifier.fromNamespaceAndPath(Constants.MOD_ID, name), menuType);
         return menuType;
     }
 

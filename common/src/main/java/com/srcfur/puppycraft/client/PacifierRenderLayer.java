@@ -1,8 +1,6 @@
 package com.srcfur.puppycraft.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.srcfur.badhygiene.BadHygieneConstants;
-import com.srcfur.badhygiene.client.BadHygieneAvatarAccess;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;

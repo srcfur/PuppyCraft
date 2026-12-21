@@ -14,16 +14,17 @@ import java.util.List;
 import java.util.UUID;
 
 public class PuppyCraftAttachments {
-    public static AttachmentType<Integer> Maturity;
     public static AttachmentType<Boolean> IsCaregiver;
     public static AttachmentType<List<UUID>> CaretakerBlacklist;
     public static AttachmentType<UUID> BeingHeldBy;
     public static AttachmentType<Boolean> IsBeingHeld;
+
+    public static AttachmentType<Integer> Bladder;
+    public static AttachmentType<Integer> Bowel;
+    public static AttachmentType<Integer> BladderSize;
+    public static AttachmentType<Integer> BowelSize;
+
     public static void initialize(){
-        Maturity = AttachmentRegistry.create(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "maturity"),
-                builder->builder.initializer(()-> PuppyCraftCommon.DefaultMaturity)
-                        .syncWith(ByteBufCodecs.INT, AttachmentSyncPredicate.all())
-                        .persistent(Codec.INT));
         IsCaregiver = AttachmentRegistry.create(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "iscaregiver"),
                 builder->builder.initializer(()->false)
                         .syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
@@ -41,5 +42,14 @@ public class PuppyCraftAttachments {
         BeingHeldBy = AttachmentRegistry.create(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "beingheldby"),
                 builder-> builder.initializer(()->UUID.randomUUID())
                         .persistent(UUIDUtil.CODEC));
+
+        Bladder = RegisterInteger("bladder", 0);
+        Bowel = RegisterInteger("bowels", 0);
+        BladderSize = RegisterInteger("bladdersize", 300);
+        BowelSize = RegisterInteger("bowelsize", 600);
+    }
+    private static AttachmentType<Integer> RegisterInteger(String name, int standard){
+        return AttachmentRegistry.create(Identifier.fromNamespaceAndPath(Constants.MOD_ID, name),
+                builder->builder.initializer(()->standard).persistent(Codec.INT).syncWith(ByteBufCodecs.INT, AttachmentSyncPredicate.all()));
     }
 }

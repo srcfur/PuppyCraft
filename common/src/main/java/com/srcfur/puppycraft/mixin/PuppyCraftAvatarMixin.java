@@ -1,6 +1,5 @@
 package com.srcfur.puppycraft.mixin;
 
-import com.srcfur.badhygiene.client.BadHygieneAvatarAccess;
 import com.srcfur.puppycraft.client.PuppyCraftAvatarAccess;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.resources.Identifier;
@@ -13,6 +12,7 @@ import java.util.Optional;
 public class PuppyCraftAvatarMixin implements PuppyCraftAvatarAccess {
     @Unique
     private Optional<Identifier> pacifierLocation = Optional.empty();
+    @Unique Optional<Identifier> diaperTextureLocation = Optional.empty();
 
 
     @Override
@@ -28,5 +28,15 @@ public class PuppyCraftAvatarMixin implements PuppyCraftAvatarAccess {
     @Override
     public Identifier PacifierTexture() {
         return pacifierLocation.get();
+    }
+
+    @Override
+    public void SetDiaperTexture(Optional<Identifier> texture) {
+        diaperTextureLocation = texture;
+    }
+
+    @Override
+    public Optional<Identifier> DiaperTexture() {
+        return diaperTextureLocation;
     }
 }

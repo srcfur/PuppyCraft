@@ -1,7 +1,5 @@
 package com.srcfur.puppycraft.mixin;
 
-import com.srcfur.badhygiene.BadHygieneCommon;
-import com.srcfur.badhygiene.client.BadHygieneAvatarAccess;
 import com.srcfur.puppycraft.Constants;
 import com.srcfur.puppycraft.client.PuppyCraftAvatarAccess;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;

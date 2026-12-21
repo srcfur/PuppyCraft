@@ -1,12 +1,9 @@
 package com.srcfur.puppycraft.item;
 
-import com.srcfur.badhygiene.BadHygieneCommon;
-import com.srcfur.badhygiene.api.HygieneAPI;
 import com.srcfur.puppycraft.PuppyCraftCommon;
 import com.srcfur.puppycraft.api.PuppyPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -26,14 +23,10 @@ public class PiddlePantsPacifier extends Item {
         if(owner instanceof Player){
             PuppyPlayer plr = PuppyCraftCommon.API.getPuppyPlayer((Player) owner);
             if(slot == EquipmentSlot.HEAD){
-                if(plr.getHygiene().getBladder() > 0){
+                if(plr.getBladder() > 0){
                     if(!level.isClientSide()){
-                        if (!BadHygieneCommon.API.onPlayerPeedSelf(plr.getPlayer())) {
-                            BadHygieneCommon.API.spawnUrinePuddleOnPlayer((ServerPlayer) plr.getPlayer());
-                            plr.getHygiene().impactHygiene(-2);
-                            plr.getHygiene().setBladderStain(true);
-                        }
-                        plr.getHygiene().setBladder(0);
+                        plr.peeSelf();
+                        plr.setBladder(0);
                     }
                     else if(lastTickThatHadLeakNotice < level.getGameTime() + 300 && level.getRandom().nextInt(10) > 7){
                         plr.getPlayer().sendOverlayMessage(Component.translatable("puppycraft.flavor.dribblepee" + level.getRandom().nextInt(5)));

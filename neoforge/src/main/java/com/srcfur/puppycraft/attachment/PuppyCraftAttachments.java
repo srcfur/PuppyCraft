@@ -21,8 +21,6 @@ public class PuppyCraftAttachments {
         Attachments.register(bus);
     }
     public static final DeferredRegister<AttachmentType<?>> Attachments = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, Constants.MOD_ID);
-    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> Maturity = Attachments.register("maturity", ()->
-            AttachmentType.<Integer>builder(()-> PuppyCraftCommon.DefaultMaturity).sync(ByteBufCodecs.INT).serialize(Codec.INT.fieldOf("maturity")).build());
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> IsCaretaker = Attachments.register("caretaker",
             ()-> AttachmentType.<Boolean>builder(()->false).serialize(Codec.BOOL.fieldOf("caretaker")).sync(ByteBufCodecs.BOOL).copyOnDeath().build());
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<List<UUID>>> CaretakerBlacklist = Attachments.register("caretakerlist", ()-> AttachmentType.<List<UUID>>builder(()->List.of())
@@ -32,4 +30,13 @@ public class PuppyCraftAttachments {
             .serialize(UUIDUtil.CODEC.fieldOf("caretakerholder")).sync(UUIDUtil.STREAM_CODEC).build());
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> IsBeingHeld = Attachments.register("isbeingheld", ()->
             AttachmentType.builder(()->false).serialize(Codec.BOOL.fieldOf("isbeingheld")).sync(ByteBufCodecs.BOOL).build());
+
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> Bladder = registerInteger("bladder", 0);
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> Bowels = registerInteger("bowels", 0);
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> BladderSize = registerInteger("bladdersize", 300);
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> BowelSize = registerInteger("bowelsize", 600);
+
+    private static DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> registerInteger(String name, int standard){
+        return Attachments.register(name, ()-> AttachmentType.<Integer>builder(()->standard).sync(ByteBufCodecs.INT).serialize(Codec.INT.fieldOf(name)).build());
+    }
 }

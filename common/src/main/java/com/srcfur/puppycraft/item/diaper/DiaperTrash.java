@@ -12,7 +12,7 @@ public class DiaperTrash extends Item {
 
     @Override
     public Component getName(ItemStack itemStack) {
-        DiaperData data = itemStack.getOrDefault(PuppyCraftDataComponents.UsedDiaperData.get(), new DiaperData("NULL", "NOTHING", false, false, false));
+        UsedDiaperData data = itemStack.getOrDefault(PuppyCraftDataComponents.UsedDiaperData.get(), new UsedDiaperData("NULL", "NOTHING", false, false, false));
         String flavoradditive = "";
         if(data.wasWet())
             flavoradditive = "wet";

@@ -1,6 +1,5 @@
 package com.srcfur.puppycraft;
 
-import com.srcfur.badhygiene.BadHygieneConstants;
 import com.srcfur.puppycraft.client.PuppyCraftMenus;
 import com.srcfur.puppycraft.client.menus.DiaperPailMenu;
 import com.srcfur.puppycraft.client.screens.DiaperPailScreen;

@@ -8,4 +8,7 @@ public interface PuppyCraftAvatarAccess {
     void SetPacifierTexture(Optional<Identifier> texture);
     boolean ShouldDrawPacifier();
     Identifier PacifierTexture();
+
+    void SetDiaperTexture(Optional<Identifier> texture);
+    Optional<Identifier> DiaperTexture();
 }

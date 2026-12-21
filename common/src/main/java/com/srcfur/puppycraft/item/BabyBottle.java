@@ -2,7 +2,6 @@ package com.srcfur.puppycraft.item;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.srcfur.badhygiene.api.HygieneAPI;
 import com.srcfur.puppycraft.PuppyCraftCommon;
 import com.srcfur.puppycraft.api.PuppyPlayer;
 import com.srcfur.puppycraft.datacomponent.PuppyCraftDataComponents;
@@ -44,8 +43,7 @@ public class BabyBottle extends Item {
         if(level.isClientSide()) return super.finishUsingItem(stack, level, livingEntity);
         PuppyPlayer puppy = PuppyCraftCommon.API.getPuppyPlayer((Player) livingEntity);
         BottleData data = stack.getOrDefault(PuppyCraftDataComponents.BabyBottleData.get(), new BottleData(0,0));
-        puppy.impactMaturity(data.maturity());
-        puppy.getHygiene().setBladder(puppy.getHygiene().getBladder() + data.urine());
+        puppy.setBladder(puppy.getBladder() + data.urine());
         puppy.getPlayer().getInventory().add(new ItemStack(PuppyCraftItems.BabyBottle.get()));
         return super.finishUsingItem(stack, level, livingEntity);
     }

@@ -28,8 +28,6 @@ repositories{
 }
 
 dependencies {
-    implementation("com.srcfur:badhygiene-neoforge:26.1.2-${bad_hygiene_version}")
-    implementation "maven.modrinth:trinkets-updated:${trinkets_version}"
     implementation group: "com.srcfur", name: "srclib-neoforge", version: "${minecraft_version}-${srclib_version}"
     jarJar(group: "com.srcfur", name: "srclib-neoforge", version: "${minecraft_version}-${srclib_version}")
     runtimeOnly "maven.modrinth:2MgfuPip:WQGs48qF"

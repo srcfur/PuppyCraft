@@ -1,9 +1,6 @@
 package com.srcfur.puppycraft;
 
 
-import com.srcfur.badhygiene.event.PlayerPeeSelfEvent;
-import com.srcfur.badhygiene.event.PlayerSoilSelfEvent;
-import com.srcfur.puppycraft.api.PuppyPlayer;
 import com.srcfur.puppycraft.block.PuppyCraftBlocks;
 import com.srcfur.puppycraft.block.entity.PuppyCraftBlockEntities;
 import com.srcfur.puppycraft.datacomponent.PuppyCraftDataComponents;
@@ -12,36 +9,25 @@ import com.srcfur.puppycraft.item.PuppyCraftItems;
 import com.srcfur.puppycraft.item.diaper.DiaperItem;
 import com.srcfur.puppycraft.item.diaperbag.DiaperBagData;
 import com.srcfur.puppycraft.utility.*;
-import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ItemContainerContents;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.function.BiFunction;
 import java.util.function.Supplier;
-import java.util.stream.Collectors;
 
 @Mod(Constants.MOD_ID)
 public class PuppyCraftNeoForge {
@@ -56,8 +42,6 @@ public class PuppyCraftNeoForge {
         Constants.LOG.info("Hello NeoForge world!");
         PuppyCraftCommon.init();
         eventBus.addListener(PuppyCraftNeoForge::registerHelpers);
-        NeoForge.EVENT_BUS.addListener(PlayerPeeSelfEvent.class, event -> event.setCanceled(PuppyCraftCommon.API.getPuppyPlayer(event.getEntity()).peeSelf(true)));
-        NeoForge.EVENT_BUS.addListener(PlayerSoilSelfEvent.class, event -> event.setCanceled(PuppyCraftCommon.API.getPuppyPlayer(event.getEntity()).poopSelf()));
         eventBus.addListener(PuppyCraftNeoForge::buildContentsCreative);
     }
     private static BlockEntityProperties<BlockEntity> registerBlockEntity(Identifier id, Supplier<BlockEntityProperties<BlockEntity>> type){

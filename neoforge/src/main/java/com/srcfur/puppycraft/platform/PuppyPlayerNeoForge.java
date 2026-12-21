@@ -12,16 +12,6 @@ public class PuppyPlayerNeoForge extends PuppyPlayer {
     }
 
     @Override
-    public void setMaturity(int maturity) {
-        getPlayer().setData(PuppyCraftAttachments.Maturity.get(), maturity);
-    }
-
-    @Override
-    public int getMaturity() {
-        return getPlayer().getData(PuppyCraftAttachments.Maturity.get());
-    }
-
-    @Override
     public void setIsCaretaker(boolean cg) {
         getPlayer().setData(PuppyCraftAttachments.IsCaretaker, cg);
     }
@@ -62,6 +52,46 @@ public class PuppyPlayerNeoForge extends PuppyPlayer {
     @Override
     public boolean isBeingHeld() {
         return getPlayer().getData(PuppyCraftAttachments.IsBeingHeld);
+    }
+
+    @Override
+    public void setBladder(int bladder) {
+        getPlayer().setData(PuppyCraftAttachments.Bladder, bladder);
+    }
+
+    @Override
+    public int getBladder() {
+        return getPlayer().getData(PuppyCraftAttachments.Bladder);
+    }
+
+    @Override
+    public void setBowels(int bowels) {
+        getPlayer().setData(PuppyCraftAttachments.Bowels, bowels);
+    }
+
+    @Override
+    public int getBowels() {
+        return getPlayer().getData(PuppyCraftAttachments.Bowels);
+    }
+
+    @Override
+    public void setBladderSize(int bladderSize) {
+        getPlayer().setData(PuppyCraftAttachments.BladderSize, bladderSize);
+    }
+
+    @Override
+    public int getBladderSize() {
+        return getPlayer().getData(PuppyCraftAttachments.BladderSize);
+    }
+
+    @Override
+    public void setBowelSize(int bowelSize) {
+        getPlayer().setData(PuppyCraftAttachments.BowelSize, bowelSize);
+    }
+
+    @Override
+    public int getBowelSize() {
+        return getPlayer().getData(PuppyCraftAttachments.BowelSize);
     }
 
 }

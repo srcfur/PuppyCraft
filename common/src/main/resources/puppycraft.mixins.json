@@ -8,7 +8,6 @@
     "FountainOfYouthDropinMixin",
     "ReallyStupidGamePacketHijackMixin",
     "SuperEvilSleepMixin",
-    "WashingMachineEntityMixin",
     "RidingMixin",
     "PlayerMixin",
     "EntityMixin"

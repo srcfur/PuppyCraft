@@ -1,8 +1,5 @@
 package com.srcfur.puppycraft;
 
-import com.srcfur.badhygiene.BadHygieneConstants;
-import com.srcfur.badhygiene.event.PlayerPeeSelf;
-import com.srcfur.badhygiene.event.PlayerPoopSelf;
 import com.srcfur.puppycraft.attachment.PuppyCraftAttachments;
 import com.srcfur.puppycraft.block.PuppyCraftBlocks;
 import com.srcfur.puppycraft.block.entity.PuppyCraftBlockEntities;
@@ -14,7 +11,6 @@ import com.srcfur.puppycraft.fluid.PuppyCraftFluids;
 import com.srcfur.puppycraft.item.PuppyCraftItems;
 import com.srcfur.puppycraft.utility.*;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.biome.v1.BiomeModification;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
@@ -34,18 +30,14 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.levelgen.GenerationStep;
 
-import java.lang.reflect.Array;
-import java.lang.reflect.Field;
 import java.util.Arrays;
-import java.util.HashSet;
 import java.util.function.Supplier;
-import java.util.stream.Collectors;
 
 public class PuppyCraftFabric implements ModInitializer {
     
+    @SuppressWarnings("unchecked")
     @Override
     public void onInitialize() {
         
@@ -69,9 +61,6 @@ public class PuppyCraftFabric implements ModInitializer {
                 GenerationStep.Decoration.UNDERGROUND_ORES,
                 ModPlacedFeatures.SEA_SALT_PLACED
         );
-
-        PlayerPeeSelf.EVENT.register(event-> PuppyCraftCommon.API.getPuppyPlayer(event).peeSelf(true) ? InteractionResult.CONSUME : InteractionResult.PASS);
-        PlayerPoopSelf.EVENT.register(event-> PuppyCraftCommon.API.getPuppyPlayer(event).poopSelf() ? InteractionResult.CONSUME : InteractionResult.PASS);
 
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "puppycraft"), FabricCreativeModeTab.builder()
                 .icon(() -> new ItemStack(PuppyCraftItems.MegaMaxDiaper.get()))
@@ -101,7 +90,7 @@ public class PuppyCraftFabric implements ModInitializer {
                 server.getPlayerList().getPlayers().forEach(serverPlayer ->
                         PuppyCraftCommon.API.LittleCarryCheck(serverPlayer)));
 
-        PuppyCraftMenus.DiaperPailMenu = Registry.register(BuiltInRegistries.MENU, Identifier.fromNamespaceAndPath(BadHygieneConstants.MOD_ID, "diaperpailmenu"), new MenuType<>(DiaperPailMenu::new, FeatureFlags.VANILLA_SET));
+        PuppyCraftMenus.DiaperPailMenu = Registry.register(BuiltInRegistries.MENU, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "diaperpailmenu"), new MenuType<>(DiaperPailMenu::new, FeatureFlags.VANILLA_SET));
 
     }
     private static BlockEntityProperties<BlockEntity> registerBlockEntity(Identifier id, Supplier<BlockEntityProperties<BlockEntity>> type){

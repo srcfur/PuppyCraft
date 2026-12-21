@@ -1,8 +1,5 @@
 package com.srcfur.puppycraft.block.entity;
 
-import com.srcfur.badhygiene.block.entity.WashingMachineEntity;
-import com.srcfur.badhygiene.component.BadHygieneDataComponents;
-import com.srcfur.badhygiene.item.BadHygieneItems;
 import com.srcfur.puppycraft.block.DiaperPailBlock;
 import com.srcfur.puppycraft.client.menus.DiaperPailMenu;
 import com.srcfur.puppycraft.item.PuppyCraftItems;

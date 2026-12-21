@@ -15,14 +15,7 @@ public class MaturityGem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if(PuppyCraftCommon.API.getPuppyPlayer(player).getMaturity() == PuppyCraftCommon.MaximumMaturity){
-            if(level.isClientSide()){
-                player.sendOverlayMessage(Component.literal("I feel pretty mature as it is..."));
-            }
-            return InteractionResult.FAIL;
-        }
         player.getItemInHand(hand).setCount(0);
-        PuppyCraftCommon.API.getPuppyPlayer(player).impactMaturity(1000);
         return InteractionResult.CONSUME;
     }
 }

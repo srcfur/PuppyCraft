@@ -17,13 +17,12 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public abstract class YouthFluid extends FlowingFluid {
 
@@ -37,51 +36,51 @@ public abstract class YouthFluid extends FlowingFluid {
     }
 
     @Override
-    public Fluid getFlowing() {
+    public @NonNull Fluid getFlowing() {
         return PuppyCraftFluids.Flowing_Youth.get();
     }
 
     @Override
-    public Fluid getSource() {
+    public @NonNull Fluid getSource() {
         return PuppyCraftFluids.Youth.get();
     }
 
     @Override
-    protected boolean canConvertToSource(ServerLevel serverLevel) {
+    protected boolean canConvertToSource(@NonNull ServerLevel serverLevel) {
         return false;
     }
 
     @Override
-    protected void beforeDestroyingBlock(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState) {
+    protected void beforeDestroyingBlock(@NonNull LevelAccessor levelAccessor, @NonNull BlockPos blockPos, @NonNull BlockState blockState) {
 
     }
 
     @Override
-    protected int getSlopeFindDistance(LevelReader levelReader) {
+    protected int getSlopeFindDistance(@NonNull LevelReader levelReader) {
         return 4;
     }
 
     @Override
-    protected int getDropOff(LevelReader levelReader) {
+    protected int getDropOff(@NonNull LevelReader levelReader) {
         return 1;
     }
 
-    public boolean isSame(Fluid other) {
+    public boolean isSame(@NonNull Fluid other) {
         return other == PuppyCraftFluids.Youth.get() || other == PuppyCraftFluids.Flowing_Youth.get();
     }
 
     @Override
-    public Item getBucket() {
+    public @NonNull Item getBucket() {
         return PuppyCraftItems.BucketOfYouth.get();
     }
 
     @Override
-    protected boolean canBeReplacedWith(FluidState fluidState, BlockGetter blockGetter, BlockPos blockPos, Fluid fluid, Direction direction) {
+    protected boolean canBeReplacedWith(@NonNull FluidState fluidState, @NonNull BlockGetter blockGetter, @NonNull BlockPos blockPos, @NonNull Fluid fluid, @NonNull Direction direction) {
         return true;
     }
 
     @Override
-    public int getTickDelay(LevelReader levelReader) {
+    public int getTickDelay(@NonNull LevelReader levelReader) {
         return 3;
     }
 
@@ -91,24 +90,24 @@ public abstract class YouthFluid extends FlowingFluid {
     }
 
     @Override
-    protected BlockState createLegacyBlock(FluidState fluidState) {
+    protected @NonNull BlockState createLegacyBlock(@NonNull FluidState fluidState) {
         return PuppyCraftBlocks.Youth.get().defaultBlockState().setValue(LiquidBlock.LEVEL, getLegacyLevel(fluidState));
     }
 
     public static class Source extends YouthFluid {
         @Override
-        public boolean isSource(FluidState fluidState) {
+        public boolean isSource(@NonNull FluidState fluidState) {
             return true;
         }
 
         @Override
-        public int getAmount(FluidState fluidState) {
+        public int getAmount(@NonNull FluidState fluidState) {
             return 8;
         }
 
     }
     public static class Flowing extends YouthFluid {
-        protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
+        protected void createFluidStateDefinition(StateDefinition.@NonNull Builder<Fluid, FluidState> builder) {
             super.createFluidStateDefinition(builder);
             builder.add(new Property[]{FlowingFluid.LEVEL});
         }

@@ -2,11 +2,7 @@ package com.srcfur.puppycraft;
 
 import com.srcfur.puppycraft.api.PuppyCraftAPI;
 import com.srcfur.puppycraft.item.PuppyCraftItems;
-import com.srcfur.puppycraft.item.diaper.DiaperPredicate;
-import com.srcfur.puppycraft.item.diaper.DiaperRenderer;
 import com.srcfur.puppycraft.platform.Services;
-import eu.pb4.trinkets.api.TrinketsApi;
-import eu.pb4.trinkets.api.client.TrinketRendererRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
@@ -47,16 +43,8 @@ public class PuppyCraftCommon {
 
             Constants.LOG.info("Hello to examplemod");
         }
-        TrinketsApi.registerTrinketPredicate(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "isdiaper"), new DiaperPredicate());
     }
     /// Only call on client!
     public static void registerTrinketRenderers(){
-        TrinketRendererRegistry.registerRenderer(PuppyCraftItems.BunnyHoppsDiaper.get(), new DiaperRenderer());
-        TrinketRendererRegistry.registerRenderer(PuppyCraftItems.CheapDiaper.get(), new DiaperRenderer());
-        TrinketRendererRegistry.registerRenderer(PuppyCraftItems.MedicalDiaper.get(), new DiaperRenderer());
-        TrinketRendererRegistry.registerRenderer(PuppyCraftItems.MegaMaxDiaper.get(), new DiaperRenderer());
-        TrinketRendererRegistry.registerRenderer(PuppyCraftItems.PullUpDiaper.get(), new DiaperRenderer());
-        TrinketRendererRegistry.registerRenderer(PuppyCraftItems.SubspaceDiaper.get(), new DiaperRenderer());
-        TrinketRendererRegistry.registerRenderer(PuppyCraftItems.ClothDiaper.get(), new DiaperRenderer());
     }
 }

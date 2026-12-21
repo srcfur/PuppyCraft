@@ -13,16 +13,6 @@ public class PuppyPlayerFabric extends PuppyPlayer {
     }
 
     @Override
-    public void setMaturity(int maturity) {
-        getPlayer().setAttached(PuppyCraftAttachments.Maturity, maturity);
-    }
-
-    @Override
-    public int getMaturity() {
-        return getPlayer().getAttachedOrGet(PuppyCraftAttachments.Maturity, ()-> PuppyCraftCommon.DefaultMaturity);
-    }
-
-    @Override
     public void setIsCaretaker(boolean cg) {
         getPlayer().setAttached(PuppyCraftAttachments.IsCaregiver, cg);
     }
@@ -63,5 +53,45 @@ public class PuppyPlayerFabric extends PuppyPlayer {
     @Override
     public boolean isBeingHeld() {
         return getPlayer().getAttachedOrElse(PuppyCraftAttachments.IsBeingHeld, false);
+    }
+
+    @Override
+    public void setBladder(int bladder) {
+        getPlayer().setAttached(PuppyCraftAttachments.BladderSize, bladder);
+    }
+
+    @Override
+    public int getBladder() {
+        return getPlayer().getAttachedOrElse(PuppyCraftAttachments.Bladder, 0);
+    }
+
+    @Override
+    public void setBowels(int bowels) {
+        getPlayer().setAttached(PuppyCraftAttachments.Bowel, bowels);
+    }
+
+    @Override
+    public int getBowels() {
+        return getPlayer().getAttachedOrElse(PuppyCraftAttachments.Bowel, 0);
+    }
+
+    @Override
+    public void setBladderSize(int bladderSize) {
+        getPlayer().setAttached(PuppyCraftAttachments.BladderSize, bladderSize);
+    }
+
+    @Override
+    public int getBladderSize() {
+        return getPlayer().getAttachedOrElse(PuppyCraftAttachments.BladderSize, 300);
+    }
+
+    @Override
+    public void setBowelSize(int bowelSize) {
+        getPlayer().setAttached(PuppyCraftAttachments.BowelSize, bowelSize);
+    }
+
+    @Override
+    public int getBowelSize() {
+        return getPlayer().getAttachedOrElse(PuppyCraftAttachments.BowelSize, 600);
     }
 }

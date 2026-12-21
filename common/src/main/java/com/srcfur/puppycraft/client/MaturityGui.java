@@ -21,9 +21,7 @@ public class MaturityGui {
         if( plr != null ){
             int xoffset = Minecraft.getInstance().getWindow().getGuiScaledWidth() / 2 - 12 + 109 * (plr.getMainArm() == HumanoidArm.RIGHT ? 1 : -1);
             graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BRAIN_GUI, xoffset, yoffset, 24, 24);
-            graphics.centeredText(Minecraft.getInstance().font, String.valueOf((
-                            PuppyCraftCommon.API.getPuppyPlayer(Minecraft.getInstance().player).getMaturity() / 1000)),
-                    xoffset + 13, yoffset + 7, Color.WHITE.getRGB());
+
         }
     }
 }

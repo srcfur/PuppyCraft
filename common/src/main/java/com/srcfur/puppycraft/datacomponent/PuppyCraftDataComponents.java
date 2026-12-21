@@ -1,9 +1,8 @@
 package com.srcfur.puppycraft.datacomponent;
 
-import com.mojang.serialization.Codec;
 import com.srcfur.puppycraft.Constants;
 import com.srcfur.puppycraft.item.BabyBottle;
-import com.srcfur.puppycraft.item.diaper.DiaperData;
+import com.srcfur.puppycraft.item.diaper.UsedDiaperData;
 import com.srcfur.puppycraft.item.diaper.DiaperItem;
 import com.srcfur.puppycraft.item.diaperbag.DiaperBag;
 import com.srcfur.puppycraft.item.diaperbag.DiaperBagData;
@@ -24,8 +23,13 @@ public class PuppyCraftDataComponents {
                     .persistent(DiaperBag.CODEC)
                     .networkSynchronized(DiaperBag.STREAM_CODEC)
                     .build());
-    public static final DataComponentHelper<DiaperData> UsedDiaperData = createHelper("diaper_data",
-            ()->new DataComponentType.Builder<DiaperData>()
+    public static final DataComponentHelper<UsedDiaperData> UsedDiaperData = createHelper("used_diaper_data",
+            ()->new DataComponentType.Builder<UsedDiaperData>()
+                    .persistent(DiaperItem.USED_DIAPER_DATA_CODEC)
+                    .networkSynchronized(DiaperItem.USED_DIAPER_DATA_STREAM_CODEC)
+                    .build());
+    public static final DataComponentHelper<DiaperItem.DiaperData> DiaperData = createHelper("diaper_data",
+            ()->new DataComponentType.Builder<DiaperItem.DiaperData>()
                     .persistent(DiaperItem.DIAPER_DATA_CODEC)
                     .networkSynchronized(DiaperItem.DIAPER_DATA_STREAM_CODEC)
                     .build());

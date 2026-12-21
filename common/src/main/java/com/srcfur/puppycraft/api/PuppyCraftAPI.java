@@ -1,9 +1,7 @@
 package com.srcfur.puppycraft.api;
 
-import com.srcfur.badhygiene.component.BadHygieneDataComponents;
+import com.srcfur.puppycraft.datacomponent.PuppyCraftDataComponents;
 import com.srcfur.puppycraft.item.diaper.DiaperItem;
-import eu.pb4.trinkets.api.TrinketAttachment;
-import eu.pb4.trinkets.api.TrinketsApi;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.protocol.game.ClientboundSetPassengersPacket;
@@ -65,12 +63,12 @@ public abstract class PuppyCraftAPI {
 
     ///Returns old diaper
     public ItemStack ChangeLittleDiaper(PuppyPlayer cg, PuppyPlayer little, ItemStack diaper){
-        TrinketAttachment attachment = TrinketsApi.getAttachment(little.getPlayer());
-        ItemStack stack = attachment.getInventory("legs/diaper").getItem(0).copy();
-        attachment.getInventory("legs/diaper").setItem(0, diaper);
+        ItemStack stack = little.getDiaper().copy();
+        little.setDiaper(diaper);
 
-        boolean isWet = diaper.getDamageValue() > 0;
-        boolean isSoiled = diaper.getOrDefault(BadHygieneDataComponents.Soiled.get(), false);
+        DiaperItem.DiaperData data = diaper.getOrDefault(PuppyCraftDataComponents.DiaperData.get(), DiaperItem.DEFAULT_DIAPER_DATA);
+        boolean isWet = data.Urine() > 0;
+        boolean isSoiled = data.Feces() > 0;
         MutableComponent message = Component.empty().append(cg.getPlayer().getDisplayName());
 
         if(isWet && isSoiled)
@@ -90,11 +88,12 @@ public abstract class PuppyCraftAPI {
     }
 
     public Component CheckLittleDiaper(PuppyPlayer little){
-        Optional<ItemStack> diaper = little.getDiaper();
+        ItemStack diaper = little.getDiaper();
         if(diaper.isEmpty())
             return Component.empty().append(little.getPlayer().getDisplayName()).append(Component.translatable("puppycraft.cg.hasnodiaperon"));
-        boolean isWet = diaper.get().getDamageValue() > 0;
-        boolean isSoiled = diaper.get().getOrDefault(BadHygieneDataComponents.Soiled.get(), false);
+        DiaperItem.DiaperData data = diaper.getOrDefault(PuppyCraftDataComponents.DiaperData.get(), DiaperItem.DEFAULT_DIAPER_DATA);
+        boolean isWet = data.Urine() > 0;
+        boolean isSoiled = data.Feces() > 0;
 
         if(isWet && isSoiled)
             return Component.empty().append(little.getPlayer().getDisplayName()).append(Component.translatable("puppycraft.cg.diaperwasfull"));
