@@ -38,7 +38,6 @@ public class DiaperItem extends Item {
         super(properties);
         DiaperTexture = texture;
         Family = family;
-
     }
 
     public static final Codec<UsedDiaperData> USED_DIAPER_DATA_CODEC = RecordCodecBuilder.create(instance ->

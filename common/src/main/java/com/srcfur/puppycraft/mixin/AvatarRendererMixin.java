@@ -1,7 +1,10 @@
 package com.srcfur.puppycraft.mixin;
 
 import com.srcfur.puppycraft.Constants;
+import com.srcfur.puppycraft.api.PuppyPlayer;
 import com.srcfur.puppycraft.client.PuppyCraftAvatarAccess;
+import com.srcfur.puppycraft.datacomponent.PuppyCraftDataComponents;
+import com.srcfur.puppycraft.item.diaper.DiaperItem;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -27,16 +30,29 @@ public class AvatarRendererMixin {
         if(avatar instanceof Player){
             Player plr = (Player) avatar;
             ItemStack helmet = plr.getInventory().getItem(103);
-            if(helmet.isEmpty()){
-                ((PuppyCraftAvatarAccess)state).SetPacifierTexture(Optional.empty());
-                return;
-            }
-            if(helmet.is(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "pacifiers")))){
-                Identifier og = BuiltInRegistries.ITEM.getKey(helmet.getItem());
-                ((PuppyCraftAvatarAccess)state).SetPacifierTexture(Optional.of(Identifier.fromNamespaceAndPath(og.getNamespace(), "entity/pacifiers/" + og.getPath())));
+            if(!helmet.isEmpty()){
+                if(helmet.is(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "pacifiers")))){
+                    Identifier og = BuiltInRegistries.ITEM.getKey(helmet.getItem());
+                    ((PuppyCraftAvatarAccess)state).SetPacifierTexture(Optional.of(Identifier.fromNamespaceAndPath(og.getNamespace(), "entity/pacifiers/" + og.getPath())));
+                }else{
+                    ((PuppyCraftAvatarAccess)state).SetPacifierTexture(Optional.empty());
+                }
             }else{
                 ((PuppyCraftAvatarAccess)state).SetPacifierTexture(Optional.empty());
             }
+
+            ItemStack diaper = PuppyPlayer.of(plr).getDiaper();
+            if(!diaper.isEmpty()){
+                int version = 0;
+                DiaperItem.DiaperData data = diaper.getOrDefault(PuppyCraftDataComponents.DiaperData.get(), DiaperItem.DEFAULT_DIAPER_DATA);
+                try{
+                    version = Math.min(data.Urine() / (data.UrineCapacity() / 5), 5);
+                }catch(Exception e){
+                    //This exists so if it has 0 capacity, it doesn't crash the client!
+                }
+                ((PuppyCraftAvatarAccess)state).SetDiaperTexture(Optional.of(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/models/armor/diapers/" + ((DiaperItem)diaper.getItem()).DiaperTexture + version + ".png")));
+            }else
+                ((PuppyCraftAvatarAccess)state).SetDiaperTexture(Optional.empty());
         }
     }
 }

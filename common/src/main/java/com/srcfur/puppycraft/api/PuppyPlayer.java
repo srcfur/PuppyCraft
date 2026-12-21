@@ -1,10 +1,17 @@
 package com.srcfur.puppycraft.api;
 
+import com.srcfur.puppycraft.Constants;
 import com.srcfur.puppycraft.PuppyCraftCommon;
 import com.srcfur.puppycraft.datacomponent.PuppyCraftDataComponents;
+import com.srcfur.puppycraft.item.PuppyCraftItemTags;
 import com.srcfur.puppycraft.item.diaper.UsedDiaperData;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -58,6 +65,9 @@ public abstract class PuppyPlayer {
     }
     public ItemStack getDiaper() {
         Player plr = player;
+        ItemStack stack = plr.getItemBySlot(EquipmentSlot.LEGS);
+        if(stack.is(PuppyCraftItemTags.DIAPERS))
+            return stack;
         return ItemStack.EMPTY;
     }
     public void setDiaper(ItemStack stack) {
