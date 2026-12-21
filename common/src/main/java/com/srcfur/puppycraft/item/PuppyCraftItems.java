@@ -94,7 +94,10 @@ public class PuppyCraftItems {
         return createHelper(name, ()->new Item(ezKey(name)));
     }
     private static ItemHelper<DiaperItem> diaper(String name, String texture, DiaperFamilies family, int health) { return createHelper(name,
-            ()-> new DiaperItem(texture, family, ezKey(name).component(DataComponents.MAX_DAMAGE, health).equippable(EquipmentSlot.LEGS).stacksTo(1))); }
+            ()-> new DiaperItem(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/models/armor/diapers/" + texture + ".png"), family, ezKey(name)
+                    .component(PuppyCraftDataComponents.DiaperData.get(), new DiaperItem.DiaperData(health, 0))
+                    .component(DataComponents.MAX_DAMAGE, health)
+                    .equippable(EquipmentSlot.LEGS).stacksTo(1))); }
     private static ItemHelper<BlockItem> block(String name, BlockHelper<? extends Block> blockHelper){
         return createHelper(name, ()->new BlockItem(blockHelper.get(), ezKey(name)));
     }

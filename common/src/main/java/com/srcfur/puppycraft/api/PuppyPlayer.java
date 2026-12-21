@@ -4,6 +4,7 @@ import com.srcfur.puppycraft.Constants;
 import com.srcfur.puppycraft.PuppyCraftCommon;
 import com.srcfur.puppycraft.datacomponent.PuppyCraftDataComponents;
 import com.srcfur.puppycraft.item.PuppyCraftItemTags;
+import com.srcfur.puppycraft.item.diaper.DiaperItem;
 import com.srcfur.puppycraft.item.diaper.UsedDiaperData;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -66,23 +67,30 @@ public abstract class PuppyPlayer {
     public ItemStack getDiaper() {
         Player plr = player;
         ItemStack stack = plr.getItemBySlot(EquipmentSlot.LEGS);
-        if(stack.is(PuppyCraftItemTags.DIAPERS))
+        if(stack.is(PuppyCraftItemTags.DIAPERS) || stack.getItem() instanceof DiaperItem)
             return stack;
         return ItemStack.EMPTY;
     }
     public void setDiaper(ItemStack stack) {
 
     }
-    public boolean peeSelf(){
+    public boolean peeSelf() {
         if(getDiaper().isEmpty()) return false;
         ItemStack diaper = getDiaper();
         diaper.setDamageValue(Math.min(diaper.getDamageValue() + getBladder(), diaper.getMaxDamage()));
         UsedDiaperData data = diaper.getOrDefault(PuppyCraftDataComponents.UsedDiaperData.get(), new UsedDiaperData("", "", false, false, false));
         diaper.set(PuppyCraftDataComponents.UsedDiaperData.get(), new UsedDiaperData(getPlayer().getGameProfile().name(), diaper.getItemName().getString(), true, data.wasSoiled(), diaper.getDamageValue() == diaper.getMaxDamage()));
-        if(diaper.getDamageValue() == diaper.getMaxDamage() && getBladder() > 5)
-            player.sendSystemMessage(Component.empty().append(diaper.getDisplayName()).append(Component.literal(" is full...")));
-        else
+
+        DiaperItem.DiaperData diaperdata = diaper.getOrDefault(PuppyCraftDataComponents.DiaperData.get(), DiaperItem.DEFAULT_DIAPER_DATA);
+        int remainingUrine = getBladder() - diaperdata.UrineCapacity() + diaperdata.Urine();
+        diaper.set(PuppyCraftDataComponents.DiaperData.get(), diaperdata.AddUrine(getBladder()));
+
+        if(remainingUrine > 0){
+            if(getBladder() > 5){
+                postToStoryLog(Component.empty().append(diaper.getItemName()).append(Component.literal(" is full...")));
+            }
             return true;
+        }
         return false;
     }
     public boolean poopSelf(){

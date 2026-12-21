@@ -5,8 +5,10 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.srcfur.puppycraft.datacomponent.PuppyCraftDataComponents;
 import com.srcfur.puppycraft.item.PuppyCraftItems;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -32,9 +34,9 @@ public class DiaperItem extends Item {
     }
 
     //private static long lastDiaperChangeRequestTick = 0;
-    public String DiaperTexture;
+    public Identifier DiaperTexture;
     public DiaperFamilies Family;
-    public DiaperItem(String texture, DiaperFamilies family, Properties properties) {
+    public DiaperItem(Identifier texture, DiaperFamilies family, Properties properties) {
         super(properties);
         DiaperTexture = texture;
         Family = family;
@@ -47,6 +49,7 @@ public class DiaperItem extends Item {
                     Codec.BOOL.fieldOf("waswet").forGetter(UsedDiaperData::wasWet),
                     Codec.BOOL.fieldOf("wassoiled").forGetter(UsedDiaperData::wasSoiled),
                     Codec.BOOL.fieldOf("wasfull").forGetter(UsedDiaperData::wasFull)).apply(instance, UsedDiaperData::new));
+
     public static final Codec<DiaperData> DIAPER_DATA_CODEC = RecordCodecBuilder.create(instance->
             instance.group(
                     Codec.INT.fieldOf("urine_capacity").forGetter(DiaperData::UrineCapacity),

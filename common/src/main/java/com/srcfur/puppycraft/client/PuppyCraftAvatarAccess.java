@@ -11,4 +11,8 @@ public interface PuppyCraftAvatarAccess {
 
     void SetDiaperTexture(Optional<Identifier> texture);
     Optional<Identifier> DiaperTexture();
+
+    void SetDiaperUse(int wet, int soiled);
+    int GetDiaperWet();
+    int GetDiaperSoiled();
 }

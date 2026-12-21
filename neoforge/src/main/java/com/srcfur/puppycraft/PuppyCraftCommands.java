@@ -31,6 +31,17 @@ public class PuppyCraftCommands {
                         .then(Commands.literal("toggle")
                                 .executes(ctx -> toggleCaretakerStatus(ctx.getSource())))
         );
+        event.getDispatcher().register(
+                Commands.literal("pee")
+                        .then(Commands.argument("target", EntityArgument.player())
+                                .executes(ctx->forcePee(ctx.getSource(), EntityArgument.getPlayer(ctx,"target"), 25)))
+        );
+    }
+    private static int forcePee(CommandSourceStack src, ServerPlayer target, int pee){
+        PuppyPlayer puppy = PuppyPlayer.of(target);
+        puppy.setBladder(pee);
+        puppy.peeSelf();
+        return 1;
     }
     private static int setBlacklist(CommandSourceStack src, ServerPlayer target, boolean state) throws CommandSyntaxException {
         ServerPlayer self = src.getPlayerOrException();

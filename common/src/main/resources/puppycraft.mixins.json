@@ -15,7 +15,10 @@
   "client": [
     "DiaperBagCountMixin",
     "PuppyCraftAvatarMixin",
-    "AvatarRendererMixin"
+    "AvatarRendererMixin",
+    "client/ClientItemInfoLoaderMixin",
+    "client/ModelManagerMixin",
+    "client/SpriteLoaderMixin"
   ],
   "server": [
   ],

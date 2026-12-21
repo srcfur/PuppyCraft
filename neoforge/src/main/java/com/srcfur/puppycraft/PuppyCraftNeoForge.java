@@ -83,6 +83,9 @@ public class PuppyCraftNeoForge {
                 BuiltInRegistries.ITEM.key(),
                 _ ->{
                     GenericHelper.registerClass(PuppyCraftItems.class, ItemHelper.class, GenericHelper.simpleRegisterHandler(BuiltInRegistries.ITEM));
+                    PuppyCraftCommon.generateCustomDiapers().forEach(helper->{
+                        helper.register(GenericHelper.simpleRegisterHandler(BuiltInRegistries.ITEM));
+                    });
                     PuppyCraftCommon.registerTrinketRenderers();
                 }
         );

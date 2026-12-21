@@ -1,5 +1,6 @@
 package com.srcfur.puppycraft;
 
+import com.srcfur.puppycraft.client.DiaperRenderLayer;
 import com.srcfur.puppycraft.client.PuppyCraftMenus;
 import com.srcfur.puppycraft.client.menus.DiaperPailMenu;
 import com.srcfur.puppycraft.client.screens.DiaperPailScreen;
@@ -28,5 +29,6 @@ public class PuppyCraftClientFabric implements ClientModInitializer {
         FluidRenderingRegistry.register(PuppyCraftFluids.Youth.get(), PuppyCraftFluids.Flowing_Youth.get(), YouthFluid.getModel());
         PuppyCraftCommon.registerTrinketRenderers();
         MenuScreens.register(PuppyCraftMenus.DiaperPailMenu, DiaperPailScreen::new);
+        DiaperRenderLayer.GenerateDiaperModels();
     }
 }

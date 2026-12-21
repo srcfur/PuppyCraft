@@ -2,6 +2,7 @@ package com.srcfur.puppycraft.mixin;
 
 import com.srcfur.puppycraft.Constants;
 import com.srcfur.puppycraft.api.PuppyPlayer;
+import com.srcfur.puppycraft.client.DiaperRenderLayer;
 import com.srcfur.puppycraft.client.PuppyCraftAvatarAccess;
 import com.srcfur.puppycraft.datacomponent.PuppyCraftDataComponents;
 import com.srcfur.puppycraft.item.diaper.DiaperItem;
@@ -42,15 +43,17 @@ public class AvatarRendererMixin {
             }
 
             ItemStack diaper = PuppyPlayer.of(plr).getDiaper();
+            ((PuppyCraftAvatarAccess)state).SetDiaperUse(0, 0);
             if(!diaper.isEmpty()){
                 int version = 0;
                 DiaperItem.DiaperData data = diaper.getOrDefault(PuppyCraftDataComponents.DiaperData.get(), DiaperItem.DEFAULT_DIAPER_DATA);
                 try{
-                    version = Math.min(data.Urine() / (data.UrineCapacity() / 5), 5);
+                    version = Math.min(data.Urine() / (data.UrineCapacity() / DiaperRenderLayer.diaper_wetness_resolution), DiaperRenderLayer.diaper_wetness_resolution - 1);
                 }catch(Exception e){
                     //This exists so if it has 0 capacity, it doesn't crash the client!
                 }
-                ((PuppyCraftAvatarAccess)state).SetDiaperTexture(Optional.of(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/models/armor/diapers/" + ((DiaperItem)diaper.getItem()).DiaperTexture + version + ".png")));
+                ((PuppyCraftAvatarAccess)state).SetDiaperTexture(Optional.of(((DiaperItem)diaper.getItem()).DiaperTexture));
+                ((PuppyCraftAvatarAccess)state).SetDiaperUse(version, 0);
             }else
                 ((PuppyCraftAvatarAccess)state).SetDiaperTexture(Optional.empty());
         }

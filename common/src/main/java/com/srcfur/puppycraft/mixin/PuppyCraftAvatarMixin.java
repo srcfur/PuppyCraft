@@ -13,6 +13,8 @@ public class PuppyCraftAvatarMixin implements PuppyCraftAvatarAccess {
     @Unique
     private Optional<Identifier> pacifierLocation = Optional.empty();
     @Unique Optional<Identifier> diaperTextureLocation = Optional.empty();
+    @Unique int diaperWet;
+    @Unique int diaperSoiled;
 
 
     @Override
@@ -38,5 +40,20 @@ public class PuppyCraftAvatarMixin implements PuppyCraftAvatarAccess {
     @Override
     public Optional<Identifier> DiaperTexture() {
         return diaperTextureLocation;
+    }
+
+    @Override
+    public void SetDiaperUse(int wet, int soiled) {
+        diaperWet = wet; diaperSoiled = soiled;
+    }
+
+    @Override
+    public int GetDiaperWet() {
+        return diaperWet;
+    }
+
+    @Override
+    public int GetDiaperSoiled() {
+        return diaperSoiled;
     }
 }
